@@ -46,7 +46,7 @@ int main() {
     checkTiming<1000>();
     setup();
     idle();
-    for (auto invalid : {"\n\r", "BENCH85\r", "000BENCH850\n", "bench850\n", "BENCH850 \n",
+    for (auto invalid : {"NEXT\n", "PREV\n", "NEXT850\n", "WHEEL\n", "STEP\n", "TAP\n", "CONFIRM\n", "BRAKE\n", "CAM850\n", "CAM1000\r", "\n\r", "BENCH85\r", "000BENCH850\n", "bench850\n", "BENCH850 \n",
                          " BENCH850\n", "foo\n", "STOP\n", "\1BENCH850\n", "BENCH850\t\n",
                          "BENCH8500000000000000000000000000000000000\n"}) {
         feed(invalid);

@@ -1,2 +1,3 @@
 * text=auto eol=lf
 *.pdf binary
+tests/capture/examples/*.txt linguist-generated=true

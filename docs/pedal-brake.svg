@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 1000 1414" role="img">
+<title>Two-position pedal and brake</title>
+<desc>Isolated bench reference. Example output stages and connector references, pending electrical checks.</desc>
+<rect x="0" y="0" width="1000" height="1414" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="10" rx="0" fill="#007662" stroke="none" stroke-width="2"/>
+<text x="52" y="63" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#007662" font-weight="700">MS43     /     ESP32 BENCH SIMULATOR</text>
+<text x="948" y="63" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans" font-size="19" fill="#416075" font-weight="600">02   /   02</text>
+<text x="50" y="127" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="46" fill="#102f41" font-weight="750">Two-position pedal and brake</text>
+<text x="52" y="168" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="22" fill="#416075" font-weight="400">For HRT Pedal, use STEP with the ignition on, engine stopped and zero road speed.</text>
+<polyline points="52,195 948,195" stroke="#d6e0e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="52" y="245" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="23" fill="#007662" font-weight="700">01</text>
+<text x="114" y="245" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="27" fill="#102f41" font-weight="700">Gas pedal    /    GPIO22 via relay K1</text>
+<text x="52" y="286" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="400">Build two independent dividers. Each contact shorts only its own 10 kΩ resistor.</text>
+<rect x="52" y="315" width="896" height="350" rx="10" fill="#f1f6f7" stroke="none" stroke-width="2"/>
+<text x="72" y="378" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#007662" font-weight="700">PWG 1</text>
+<text x="72" y="409" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#973b1d" font-weight="600">+5 V</text>
+<text x="72" y="437" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="20" fill="#102f41" font-weight="700">/9</text>
+<polyline points="127,430 210,430 210,364 248,364" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="315,364 361,364 361,430" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="248,364 306,342" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<circle cx="248" cy="364" r="6" stroke="#102f41" stroke-width="2.5" fill="white"/>
+<circle cx="315" cy="364" r="6" stroke="#102f41" stroke-width="2.5" fill="white"/>
+<text x="379" y="369" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#007662" font-weight="700">K1   3 – 4    NO</text>
+<polyline points="210,430 834,430" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<circle cx="127" cy="430" r="6" stroke="#102f41" stroke-width="2.5" fill="white"/>
+<circle cx="834" cy="430" r="6" stroke="#102f41" stroke-width="2.5" fill="white"/>
+<circle cx="210" cy="430" r="5" stroke="#102f41" stroke-width="2.5" fill="#102f41"/>
+<circle cx="361" cy="430" r="5" stroke="#102f41" stroke-width="2.5" fill="#102f41"/>
+<rect x="239" y="418" width="92" height="24" rx="1" fill="white" stroke="#102f41" stroke-width="3"/>
+<text x="285.0" y="405" text-anchor="middle" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="600">10 kΩ</text>
+<rect x="420" y="418" width="85" height="24" rx="1" fill="white" stroke="#102f41" stroke-width="3"/>
+<text x="462.5" y="405" text-anchor="middle" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="600">2 kΩ</text>
+<circle cx="593" cy="430" r="5" stroke="#102f41" stroke-width="2.5" fill="#102f41"/>
+<polyline points="593,430 593,463 639,463" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<circle cx="639" cy="463" r="6" stroke="#102f41" stroke-width="2.5" fill="white"/>
+<text x="653" y="470" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#135da1" font-weight="700">/8   0.714 → 2.500 V</text>
+<rect x="686" y="418" width="84" height="24" rx="1" fill="white" stroke="#102f41" stroke-width="3"/>
+<text x="728.0" y="405" text-anchor="middle" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="600">2 kΩ</text>
+<text x="856" y="407" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#416075" font-weight="600">GND</text>
+<text x="856" y="437" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="20" fill="#102f41" font-weight="700">/7</text>
+<text x="72" y="543" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#007662" font-weight="700">PWG 2</text>
+<text x="72" y="574" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#973b1d" font-weight="600">+5 V</text>
+<text x="72" y="602" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="20" fill="#102f41" font-weight="700">/14</text>
+<polyline points="127,595 210,595 210,529 248,529" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="315,529 361,529 361,595" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="248,529 306,507" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<circle cx="248" cy="529" r="6" stroke="#102f41" stroke-width="2.5" fill="white"/>
+<circle cx="315" cy="529" r="6" stroke="#102f41" stroke-width="2.5" fill="white"/>
+<text x="379" y="534" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#007662" font-weight="700">K1   6 – 5    NO</text>
+<polyline points="210,595 834,595" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<circle cx="127" cy="595" r="6" stroke="#102f41" stroke-width="2.5" fill="white"/>
+<circle cx="834" cy="595" r="6" stroke="#102f41" stroke-width="2.5" fill="white"/>
+<circle cx="210" cy="595" r="5" stroke="#102f41" stroke-width="2.5" fill="#102f41"/>
+<circle cx="361" cy="595" r="5" stroke="#102f41" stroke-width="2.5" fill="#102f41"/>
+<rect x="239" y="583" width="92" height="24" rx="1" fill="white" stroke="#102f41" stroke-width="3"/>
+<text x="285.0" y="570" text-anchor="middle" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="600">10 kΩ</text>
+<rect x="420" y="583" width="85" height="24" rx="1" fill="white" stroke="#102f41" stroke-width="3"/>
+<text x="462.5" y="570" text-anchor="middle" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="600">3 kΩ</text>
+<circle cx="593" cy="595" r="5" stroke="#102f41" stroke-width="2.5" fill="#102f41"/>
+<polyline points="593,595 593,628 639,628" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<circle cx="639" cy="628" r="6" stroke="#102f41" stroke-width="2.5" fill="white"/>
+<text x="653" y="635" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#135da1" font-weight="700">/13   0.357 → 1.250 V</text>
+<rect x="686" y="583" width="84" height="24" rx="1" fill="white" stroke="#102f41" stroke-width="3"/>
+<text x="728.0" y="570" text-anchor="middle" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="600">1 kΩ</text>
+<text x="856" y="572" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#416075" font-weight="600">GND</text>
+<text x="856" y="602" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="20" fill="#102f41" font-weight="700">/12</text>
+<polyline points="82,493 921,493" stroke="#d6e0e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="52" y="700" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#416075" font-weight="600">/n = X60004 pin n. Use 1 kΩ parts in series for 2 kΩ and 3 kΩ. Keep the two 5 V rails separate.</text>
+<text x="52" y="757" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="23" fill="#007662" font-weight="700">02</text>
+<text x="114" y="757" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="27" fill="#102f41" font-weight="700">Brake    /    GPIO21 via relay K2</text>
+<text x="52" y="796" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#102f41" font-weight="400">K2 pole 1     3–2 NC     BLS /24 opens on press. Pole 2     6–5 NO     BLTS /28 closes on press.</text>
+<text x="52" y="831" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#973b1d" font-weight="650">Check only for continuity on loose contacts. Leave both DME brake leads disconnected.</text>
+<text x="52" y="889" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="23" fill="#007662" font-weight="700">03</text>
+<text x="114" y="889" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="27" fill="#102f41" font-weight="700">BC337-25 coil driver    /    one per relay</text>
+<rect x="52" y="916" width="896" height="288" rx="10" fill="#f1f6f7" stroke="none" stroke-width="2"/>
+<text x="72" y="993" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#135da1" font-weight="700">GPIO</text>
+<polyline points="94,1007 347,1007" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<rect x="140" y="995" width="61" height="24" rx="1" fill="white" stroke="#102f41" stroke-width="3"/>
+<text x="170.5" y="982" text-anchor="middle" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="600">1 kΩ</text>
+<polyline points="236,1007 236,1144" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<circle cx="236" cy="1007" r="5" stroke="#102f41" stroke-width="2.5" fill="#102f41"/>
+<rect x="224" y="1050" width="24" height="54" rx="1" fill="white" stroke="#102f41" stroke-width="3"/>
+<text x="259" y="1084.0" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="600">10 kΩ</text>
+<circle cx="398" cy="1007" r="51" stroke="#102f41" stroke-width="2.5" fill="white"/>
+<polyline points="347,1007 385,1007" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="385,982 385,1032" stroke="#102f41" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="385,994 417,969 417,948" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="385,1020 417,1045 417,1066" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="403,1042 417,1045 411,1031" stroke="#102f41" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="331" y="995" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#416075" font-weight="700">B</text>
+<text x="431" y="961" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#416075" font-weight="700">C</text>
+<text x="431" y="1066" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#416075" font-weight="700">E</text>
+<polyline points="417,948 417,934 514,934 514,958" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<rect x="498" y="958" width="32" height="63" rx="2" fill="white" stroke="#102f41" stroke-width="3"/>
+<polyline points="514,1021 514,1048 596,1048" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<circle cx="596" cy="1048" r="6" stroke="#102f41" stroke-width="2.5" fill="white"/>
+<text x="613" y="1055" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#973b1d" font-weight="700">+5 V local</text>
+<text x="486" y="954" text-anchor="end" font-family="Noto Sans, DejaVu Sans" font-size="16" fill="#416075" font-weight="700">8</text>
+<text x="486" y="1045" text-anchor="end" font-family="Noto Sans, DejaVu Sans" font-size="16" fill="#416075" font-weight="700">1</text>
+<polyline points="417,1066 417,1144 105,1144" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<circle cx="236" cy="1144" r="5" stroke="#102f41" stroke-width="2.5" fill="#102f41"/>
+<polyline points="401,1144 433,1144" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="407,1151 427,1151" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="413,1158 421,1158" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="74" y="1178" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#416075" font-weight="600">ESP GND and local 0 V</text>
+<polyline points="514,934 596,934 596,971" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="596,992 596,1048" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<circle cx="514" cy="934" r="5" stroke="#102f41" stroke-width="2.5" fill="#102f41"/>
+<circle cx="514" cy="1048" r="5" stroke="#102f41" stroke-width="2.5" fill="#102f41"/>
+<polyline points="579,992 613,992" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polygon points="579,969 613,969 596,991" fill="#102f41"/>
+<text x="636" y="965" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#102f41" font-weight="700">Flyback diode</text>
+<text x="636" y="994" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#973b1d" font-weight="600">Stripe to +5 V</text>
+<text x="510" y="1101" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#102f41" font-weight="700">Omron G6K-2P-Y DC5 example</text>
+<text x="510" y="1135" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#416075" font-weight="600">Coil 1 positive, 8 to collector.</text>
+<text x="510" y="1166" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#416075" font-weight="600">Check the bottom-view pinout.</text>
+<rect x="52" y="1220" width="896" height="96" rx="7" fill="#fff2e8" stroke="none" stroke-width="2"/>
+<rect x="52" y="1220" width="6" height="96" rx="1" fill="#ba5921" stroke="none" stroke-width="2"/>
+<text x="76" y="1257" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#973b1d" font-weight="700">Use a button with two linked contacts for manual testing. No digital pot is needed.</text>
+<text x="76" y="1289" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#973b1d" font-weight="400">Use an isolated 5 V test supply. Never inject 12 V or join brake inputs.</text>
+<polyline points="52,1338 948,1338" stroke="#d6e0e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="52" y="1374" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#416075" font-weight="500">USB-only development board   /   Classic ESP32   /   115200 baud   /   LF</text>
+<text x="948" y="1374" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans" font-size="17" fill="#007662" font-weight="700">STOP   releases all outputs</text>
+</svg>

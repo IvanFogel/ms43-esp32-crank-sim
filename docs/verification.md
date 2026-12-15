@@ -1,0 +1,43 @@
+# ESP simulator verification
+
+[Pin guide](switch-bench.md) · [Raw GPIO examples](../tests/capture/examples) · [Reproduction steps](../tests/README.md)
+
+## USB-only spare
+
+A classic ESP32-D0WD revision 1.0 on USB was used with Arduino-ESP32 3.3.8. No other leads were attached. The test application was written and read back with a matching digest. It reported the final pin map through `HELP` and was left idle. The serial port was closed.
+
+| Check | Result |
+|---|---|
+| Crank and cams | 6 first runs after reset plus 16 alternating runs passed. Each speed had 11 captures. |
+| 850 RPM | Largest crank edge deviation 8 µs. Intake led the target by 42–51 µs and exhaust by 22–27 µs. |
+| 1,000 RPM | Largest crank edge deviation 4 µs. Intake led by 40–48 µs and exhaust by 18–26 µs. |
+| GPIO27 wheel | `NEXT` and `PREV` each captured 10,332 transitions, 574 frames, and finished low. Zero pulses were 168–170 µs, one pulses 334–338 µs. |
+| GPIO21 and GPIO22 | `STEP` sampled at 0, 5,300, 5,800, 6,600, 7,200, 7,600 and 8,100 ms. Both outputs ended low. Manual commands and cancellation passed. |
+| Combined execution | `NEXT850` and `PREV1000` each completed in about 9.38 s by host timing. Seven early stops and a neutral run also returned idle. |
+
+The onboard captures read the GPIO input register or an interrupt on the output pad. They share the ESP clock. They do not measure analog voltage, transistor delay, relay contacts or the DME side of a cable. Combined-command timing was checked on the board. The detailed shaft and wheel traces were recorded separately and combined in software.
+
+Two issues seen during development were a short cam glitch at a loop boundary and a bad first symbol after reset. The final implementation keeps the RMT end level equal to the cam loop boundary and clears the first symbol on each allocated channel before launch. The 22 captures above use this implementation and the final assignments in [BenchPins.h](../Crank60_2/BenchPins.h).
+
+## What the simulator sends
+
+Each crank revolution is 58 pulses on a 60-position grid. One full cam cycle spans two rounded revolutions. The target rising edges **after inversion** are 244.125° for intake and 100.5° for exhaust from the first falling crank edge after the gap. These are fixed phases derived from the [emulator shaft model](https://github.com/raph559/MS43_EMULATOR/blob/aa4736dbe86b5334662fe4f966905f082df6fb49/src/Ms43Sim.Core/Engine/EngineShaft.cs).
+
+The wheel generator uses 16,320 µs frames, a 336 µs sync low, eight 672 µs bit cells and a 10,608 µs high interval. A data high occupies 168 or 336 µs. After external inversion the base bytes are FE for released, B6 for plus and FC for minus. Bit 0 flips every 60 frames. These are candidate wheel-line inputs, distinct from HRT's decoded button numbers. Compare the [wheel capture reference](https://www.bmw-rudel.de/index.php/bmw-e31/projekte/mfl-einstieg/mfl-modul?catid=12%3Ae31&id=94%3Ae31-mfl-modul-tempomat&view=article) with the [simulator receiver timing](https://github.com/raph559/MS43_EMULATOR/blob/aa4736dbe86b5334662fe4f966905f082df6fb49/src/Ms43Sim.Core/Vehicle/SteeringWheelLine.cs). The simulator's built-in neutral sender uses a different, slower cadence.
+
+## Offline receiver checks
+
+The [replay harness](../tests/replay/SwitchInputs.cs) drives normal board inputs in [MS43_EMULATOR](https://github.com/raph559/MS43_EMULATOR/tree/aa4736dbe86b5334662fe4f966905f082df6fb49) with a B25 MS43X001 image. It observes decoded state, slot and menu output. It does not write those values. These tests use the stock setup parameters from [HRT Performance R1.2](https://github.com/HRT-Bin/MS43-Map-Switch-Patcher/tree/R1.2).
+
+| Image and inputs | Observed behavior |
+|---|---|
+| HRT Pedal, engine stopped | Three measured `STEP` sequences gave 1 → 2 → 3 → 1. A weak tap or 2 s brake hold left the slot unchanged. |
+| HRT Live, cruise off | `NEXT` gave 1 → 2 → 3 → 1. `PREV` gave 1 → 3 → 2 → 1. The checks passed with the shaft stopped, at 850 and at 1,000 RPM. |
+| Separate combined test images | The earlier bench image decoded the buttons but failed the selection sequence. The later steering-fix Live and Bench images passed the same six changes at all three speeds. The pedal fixture also passed. |
+| Shaft replay | The six-turn windows were repeated to let the model settle. Both speeds synchronized, with raw intake 159 and exhaust 121 on the settled samples. RPM returned to zero on stop. Separate synthetic phase offsets changed the expected cam reading. |
+
+In the longer wheel and shaft replay, the model reported 850 RPM and 999–1,000 RPM. A measured 60,008 µs turn corresponds to 999.87 RPM. The test allows one RPM of rounding and independently requires synchronization state 2 throughout the settled checks. Timing variation in the capture does not establish oscillator accuracy.
+
+For the pedal test, measured relay timing was translated to **ideal** 0.714/0.357 V and 2.500/1.250 V levels and the two logical brake inputs. The pedal high byte went from 0x00 to 0x61 and back, crossing the default 0x3C press and 0x10 release thresholds. The test does not model actual contact bounce, divider loading or the brake input circuitry.
+
+**No physical DME was connected to this ESP during these tests.** Earlier crank-only validation is described [separately](signal.md). This package contains no DME software, calibration image, device identity or private serial logs.

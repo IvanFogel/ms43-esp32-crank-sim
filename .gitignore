@@ -16,3 +16,8 @@
 .vscode/
 .idea/
 .*.swp
+/tests/replay/bin/
+/tests/replay/obj/
+
+__pycache__/
+*.pyc

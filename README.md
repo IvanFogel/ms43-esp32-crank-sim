@@ -11,12 +11,15 @@ A physical MS43 reported **850 and 1,000 RPM** from the two commands and returne
 
 - ESP32 development board with USB data cable
 - One BC337-25 NPN transistor with verified pinout
-- Two 1 kΩ resistors in series and one 10 kΩ resistor
+- **2 kΩ total** between the ESP32 output and the transistor base
+- **10 kΩ** between the transistor base and emitter
 - Multimeter, jumpers and a 52-pin X60003 breakout or harness
+
+One 2 kΩ resistor is enough for the base connection. We used two 1 kΩ resistors in series because that’s what we had on hand.
 
 [Wiring and meter checks](docs/wiring.md) · [Print the diagram](docs/wiring.pdf) · [Arduino sketch](Crank60_2/Crank60_2.ino)
 
-![BC337-25 interface from ESP32 GPIO25 to MS43 X60003 pin 8, using a common ground on pin 21](docs/wiring.svg)
+![GPIO25 connects to the BC337-25 base through 2 kΩ total. A separate 10 kΩ resistor connects base to emitter. The collector goes to MS43 X60003 pin 8 and ground to pin 21.](docs/wiring.svg)
 
 ## Install
 

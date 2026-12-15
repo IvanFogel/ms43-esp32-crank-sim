@@ -1,13 +1,13 @@
 <svg role="img" aria-labelledby="title description" xmlns="http://www.w3.org/2000/svg" width="1240" height="880" viewBox="0 0 1240 880">
 <title id="title">ESP32 to Siemens MS43 open-collector crank signal</title>
-<desc id="description">GPIO25 through two series 1 kilohm resistors to a BC337-25 base. A 10 kilohm resistor connects base to emitter. The emitter joins ESP32 ground and X60003 pin 21. The collector goes to X60003 pin 8. Keep the ECU disconnected from all actuators.</desc>
+<desc id="description">GPIO25 connects to the BC337-25 base through 2 kilohms total. Use one 2 kilohm resistor or two 1 kilohm resistors in series as shown. A separate 10 kilohm resistor connects base to emitter. The emitter joins ESP32 ground and X60003 pin 21. The collector goes to X60003 pin 8. Keep the ECU disconnected from all actuators.</desc>
 <rect width="1240" height="880" fill="#eff3f5"/>
 <style>
 text{font-family:"DejaVu Sans",sans-serif;fill:#162f44} .title{font-size:35px;font-weight:bold} .cap{font-size:16px;fill:#006b66;font-weight:bold;letter-spacing:1.75px} .body{font-size:18px} .label{font-size:20px;font-weight:bold} .wire{stroke:#00766d;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none} .gnd{stroke:#344e69;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none} .base{stroke:#984810;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}.small{font-size:16px}.white{fill:white}
 </style>
 <text class="cap" x="48" y="46">MS43  /  60-2 CRANK SIGNAL  /  UNLOADED BENCH ONLY</text>
 <text class="title" x="46" y="93">ESP32 to MS43  •  Open-collector driver</text>
-<text class="body" x="48" y="128">One BC337-25 NPN transistor, two 1 kΩ resistors and one 10 kΩ resistor. Verify the pinout of the actual part.</text>
+<text class="body" x="48" y="128">We used two 1 kΩ resistors in series because we had them on hand. A single 2 kΩ resistor can replace both.</text>
 <rect x="36" y="157" width="1168" height="489" rx="18" fill="#fff" stroke="#cad8df"/>
 <rect x="63" y="241" width="209" height="355" rx="12" fill="#e1f3f1"/>
 <text class="label" x="81" y="275">Classic ESP32</text>
@@ -29,8 +29,9 @@ text{font-family:"DejaVu Sans",sans-serif;fill:#162f44} .title{font-size:35px;fo
 <circle cx="557" cy="421" r="6" fill="#984810"/><circle cx="557" cy="552" r="6" fill="#344e69"/><circle cx="730" cy="552" r="6" fill="#344e69"/>
 <circle cx="919" cy="356" r="7" fill="#00766d"/><circle cx="919" cy="552" r="7" fill="#344e69"/><circle cx="272" cy="552" r="7" fill="#344e69"/><circle cx="272" cy="421" r="7" fill="#984810"/>
 <text x="321" y="394" class="body">1 kΩ</text><text x="418" y="394" class="body">1 kΩ</text>
-<text x="304" y="463" class="small">Two in series</text>
-<text x="304" y="485" class="small">2 kΩ total</text>
+<text x="390" y="463" text-anchor="middle" class="label">2 kΩ total</text>
+<text x="390" y="490" text-anchor="middle" class="small">One 2 kΩ resistor or</text>
+<text x="390" y="512" text-anchor="middle" class="small">two 1 kΩ in series</text>
 <text x="585" y="488" class="label">10 kΩ</text><text x="585" y="512" class="small">B to E</text>
 <text x="288" y="253" class="label">Flat face</text><text x="288" y="278" class="body">toward you</text>
 <text x="288" y="309" class="small">Legs down</text>

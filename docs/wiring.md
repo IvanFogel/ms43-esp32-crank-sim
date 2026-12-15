@@ -10,10 +10,12 @@ Check the molded numbers on the 52-pin X60003 connector. Harness and ECU faces a
 
 For the illustrated [onsemi BC337-25](https://www.onsemi.com/pdf/datasheet/bc337-fsc-d.pdf), hold the flat face toward you with the leads pointing down. From left to right the legs are **collector, base, emitter**. Verify the manufacturer and part marking. Other three-legged components can use a different order. A basic diode check does not reliably distinguish collector from emitter.
 
+Use **2 kΩ total** between the GPIO and the base. A single 2 kΩ resistor works. We had 1 kΩ resistors on hand, so the diagram shows two in series (1 kΩ + 1 kΩ = 2 kΩ). The **10 kΩ** resistor goes between the base and emitter in either case.
+
 | Terminal | Connection in the completed circuit |
 |---|---|
-| ESP32 output | GPIO25 on a classic board, through two series 1 kΩ resistors to the base |
-| Base (B) | End of the 2 kΩ series pair and one end of the 10 kΩ resistor |
+| ESP32 output | GPIO25 on a classic board, through 2 kΩ total to the base |
+| Base (B) | One end of the 2 kΩ resistor or series pair and one end of the 10 kΩ resistor |
 | Emitter (E) | Other end of the 10 kΩ resistor, ESP32 GND and X60003 pin 21 |
 | Collector (C) | X60003 pin 8, the crank signal |
 | ESP32 power | USB only |
@@ -23,8 +25,8 @@ The base controls the switch. When the GPIO goes high, the transistor pulls pin 
 ## Check the driver without the ECU
 
 1. Leave both MS43 leads and the GPIO disconnected. Build the resistor and transistor circuit. Use a spare 10 kΩ resistor between collector and ESP32 3V3 as a temporary pull-up. A spare 1 kΩ also works for the static check.
-2. Connect the free end of the two series 1 kΩ resistors to GND. Power the board by USB and measure the collector relative to GND in DC volts. Expect close to 3.3 V.
-3. Unplug USB. Move the free end of the series pair to 3V3. Power up and measure again. Expect the collector near ground. Never connect 3V3 directly to the base.
+2. Connect the free end of the 2 kΩ resistor (or series pair) to GND. Power the board by USB and measure the collector relative to GND in DC volts. Expect close to 3.3 V.
+3. Unplug USB. Move that same end from GND to 3V3. Power up and measure again. Expect the collector near ground. Never connect 3V3 directly to the base.
 4. Unplug USB. Move the free end to GPIO25 on a classic board. With the temporary pull-up still in place, an oscilloscope or logic analyzer can check the waveform at the collector. A DC meter alone cannot verify the missing teeth.
 5. Unplug USB and **remove the temporary pull-up and every 3V3 test connection** before connecting the ECU. Leave the 10 kΩ resistor between base and emitter.
 

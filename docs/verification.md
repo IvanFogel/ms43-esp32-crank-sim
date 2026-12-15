@@ -2,7 +2,26 @@
 
 [Pin guide](switch-bench.md) · [Raw GPIO examples](../tests/capture/examples) · [Reproduction steps](../tests/README.md)
 
-## USB-only spare
+## Physical MS43 test
+
+The [earlier crank-only test](signal.md#physical-check) used a classic ESP32-D0WD-V3, one transistor interface and one unloaded MS43. The DME reported 850 and 1,000 RPM, sync state 2 and zero RPM after stopping. This is the only DME hardware result in this project. The expanded build has not been run against the physical DME.
+
+## What remains unverified
+
+These are open hardware checks. Keep the new DME leads disconnected until their electrical requirements are established.
+
+- [ ] **Crank.** Measure collector voltage and edge timing on a scope. The original DME readings establish recognition at the two reference speeds.
+- [ ] **Cams.** Confirm the bias and return on both inputs, measure polarity and phase after the drivers, then check physical DME cam synchronization and fault status.
+- [ ] **Wheel.** Confirm the electrical interface to X60004 pin 27. Check the real decoded buttons, menu, slot confirmation and behavior when the finite stream ends.
+- [ ] **Accelerator.** Measure both divider outputs at rest and pressed, under the intended load. Check contact bounce and pedal plausibility with both tracks active.
+- [ ] **Brake.** Resolve the brake-test input voltage for the exact harness. Check the isolated relay contacts and both DME brake states. Verify the complete pedal menu sequence only after those checks.
+- [ ] **Combined operation.** Capture wheel, crank and both cams simultaneously after their interface stages. Check that the DME stays synchronized during selection, cancellation and stop.
+- [ ] **Optional SPI build.** Verify the real potentiometer, buffer, startup, shutdown and disconnected-SPI behavior on dummy loads.
+- [ ] **Other boards.** Validate the crank-only build on ESP32-S3 and ESP32-C3 hardware. Both are compile-only targets so far.
+
+No running engine or road tests were performed. See the [pin guide](switch-bench.md) for individual interface limits.
+
+## Physical ESP32 tests with USB only
 
 A classic ESP32-D0WD revision 1.0 on USB was used with Arduino-ESP32 3.3.8. No other leads were attached. The test application was written and read back with a matching digest. It reported the final pin map through `HELP` and was left idle. The serial port was closed.
 
@@ -25,19 +44,21 @@ Each crank revolution is 58 pulses on a 60-position grid. One full cam cycle spa
 
 The wheel generator uses 16,320 µs frames, a 336 µs sync low, eight 672 µs bit cells and a 10,608 µs high interval. A data high occupies 168 or 336 µs. After external inversion the base bytes are FE for released, B6 for plus and FC for minus. Bit 0 flips every 60 frames. These are candidate wheel-line inputs, distinct from HRT's decoded button numbers. Compare the [wheel capture reference](https://www.bmw-rudel.de/index.php/bmw-e31/projekte/mfl-einstieg/mfl-modul?catid=12%3Ae31&id=94%3Ae31-mfl-modul-tempomat&view=article) with the [simulator receiver timing](https://github.com/raph559/MS43_EMULATOR/blob/aa4736dbe86b5334662fe4f966905f082df6fb49/src/Ms43Sim.Core/Vehicle/SteeringWheelLine.cs). The simulator's built-in neutral sender uses a different, slower cadence.
 
-## Offline receiver checks
+## Software-only receiver tests
 
 The [replay harness](../tests/replay/SwitchInputs.cs) drives normal board inputs in [MS43_EMULATOR](https://github.com/raph559/MS43_EMULATOR/tree/aa4736dbe86b5334662fe4f966905f082df6fb49) with a B25 MS43X001 image. It observes decoded state, slot and menu output. It does not write those values. These tests use the stock setup parameters from [HRT Performance R1.2](https://github.com/HRT-Bin/MS43-Map-Switch-Patcher/tree/R1.2).
 
 | Image and inputs | Observed behavior |
 |---|---|
-| HRT Pedal, engine stopped | Three measured `STEP` sequences gave 1 → 2 → 3 → 1. A weak tap or 2 s brake hold left the slot unchanged. |
+| HRT Pedal, engine stopped | Replaying the measured `STEP` GPIO timing three times gave 1 → 2 → 3 → 1. A weak tap or 2 s brake hold left the slot unchanged. |
 | HRT Live, cruise off | `NEXT` gave 1 → 2 → 3 → 1. `PREV` gave 1 → 3 → 2 → 1. The checks passed with the shaft stopped, at 850 and at 1,000 RPM. |
 | Separate combined test images | The earlier bench image decoded the buttons but failed the selection sequence. The later steering-fix Live and Bench images passed the same six changes at all three speeds. The pedal fixture also passed. |
 | Shaft replay | The six-turn windows were repeated to let the model settle. Both speeds synchronized, with raw intake 159 and exhaust 121 on the settled samples. RPM returned to zero on stop. Separate synthetic phase offsets changed the expected cam reading. |
 
 In the longer wheel and shaft replay, the model reported 850 RPM and 999–1,000 RPM. A measured 60,008 µs turn corresponds to 999.87 RPM. The test allows one RPM of rounding and independently requires synchronization state 2 throughout the settled checks. Timing variation in the capture does not establish oscillator accuracy.
 
-For the pedal test, measured relay timing was translated to **ideal** 0.714/0.357 V and 2.500/1.250 V levels and the two logical brake inputs. The pedal high byte went from 0x00 to 0x61 and back, crossing the default 0x3C press and 0x10 release thresholds. The test does not model actual contact bounce, divider loading or the brake input circuitry.
+For the pedal test, the emulator translated the measured GPIO timing into **ideal** 0.714/0.357 V and 2.500/1.250 V levels and the two logical brake inputs. The pedal high byte went from 0x00 to 0x61 and back, crossing the default 0x3C press and 0x10 release thresholds. The test does not model actual contact bounce, divider loading or the brake input circuitry.
 
-**No physical DME was connected to this ESP during these tests.** Earlier crank-only validation is described [separately](signal.md). This package contains no DME software, calibration image, device identity or private serial logs.
+The [optional SPI profile](spi-pedal.md) was compiled and tested with a software SPI model. No real potentiometer, op-amp, relay coil or switch contact was measured. ESP32-S3 and ESP32-C3 checks ended after compilation of the crank-only profile.
+
+This package contains no DME software, calibration image, device identity or private serial logs.

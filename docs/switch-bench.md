@@ -2,10 +2,12 @@
 
 [Printable diagrams](switch-bench.pdf) · [Test results](verification.md) · [Sketch](../Crank60_2/Crank60_2.ino) · [Project](../README.md)
 
-For **HRT Live**, start with just the wheel output. For **HRT Pedal**, use a brake switch and two linked accelerator contacts. Neither sequence needs simulated RPM. Crank and cams are separate options for running-state tests.
+**Experimental.** The ESP32 pin timing was captured on an unwired board. All cam recognition, brake interpretation and slot changes in these tests occurred in the software emulator. The diagrams show proposed circuits. [Open hardware checks](verification.md#what-remains-unverified)
+
+For **HRT Live**, start with the wheel output. **HRT Pedal** uses a brake switch and two linked accelerator contacts. Both sequences worked at zero RPM in the emulator. Crank and cams are separate options for running-state tests.
 
 > [!WARNING]
-> Use only an isolated bench DME with all engine loads, actuators, sensors and the vehicle harness disconnected. Use fused, current-limited power. Switch off and unplug USB before changing wiring. No GPIO may connect directly to an MS43 pin. The new circuits have been checked as logic on an unwired board and in software. **Leave their DME ends disconnected until the input levels and polarity are confirmed.** The previous crank connection is the only one tested on a physical DME.
+> Use only an isolated bench DME with all engine loads, actuators, sensors and the vehicle harness disconnected. Use fused, current-limited power. Switch off and unplug USB before changing wiring. No GPIO may connect directly to an MS43 pin. **Leave the new DME leads disconnected until the input levels and polarity are confirmed.** The previous crank connection is the only one tested on a physical DME.
 
 ## Pin guide
 

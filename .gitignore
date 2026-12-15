@@ -1,0 +1,18 @@
+# Local Arduino toolchains, build output and captures
+/build/
+/out/
+*.bin
+*.elf
+*.map
+*.hex
+*.log
+*.pcap*
+*.o
+*.d
+*.zip
+*.tmp
+*.bak
+.DS_Store
+.vscode/
+.idea/
+.*.swp

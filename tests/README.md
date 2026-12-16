@@ -62,3 +62,13 @@ g++ -std=c++17 tests/replay/export.cpp -o build/export
 build/export 850 > build/ideal850.txt
 dotnet "$runner" /path/to/your-ms43x001.bin build/ideal850.txt 850
 ```
+
+## Cam temperature replay
+
+Run this optional check with the same model and the two decoded six-turn traces above. The reference values come from the M54B25 FW04 H4SW bench build `d2ead922`. Other calibrations may have different thresholds.
+
+```sh
+dotnet "$runner" /path/to/your-bench.bin build/pins850.txt cam-temperature build/pins1000.txt
+```
+
+The [test](replay/CamTemperature.cs) starts a separate model for each of six sensor conditions. Each follows 850 → 1,000 → 850 RPM with a stop between speeds. Only the middle step adds a 1 ms delay to the exhaust trace. The test checks RPM, synchronization, both cam capture counts, raw values and return to zero. Compare the output with the [reference CSV](../docs/temperature-replay.csv). All changes to sensor levels and timing are internal to the emulator.

@@ -1,45 +1,43 @@
-# Steering wheel on a bench MS43
+# Steering-wheel input
 
-[Bench guide](switch-bench.md) · [Measured slot changes](wheel-results.csv) · [Physical and software results](verification.md)
+[Wiring diagram](wheel-input.svg) · [Switch profile](switch-bench.md#build-the-switch-profile) · [Stationary results](wheel-results.csv) · [Combined results](wheel-combined.csv)
 
-On 16 December 2026 an ESP32 simulated the steering-wheel buttons on an isolated 8 KiB MS43. The physical DME ran the M54B25 [FW04 map-switch bench variant](https://github.com/raph559/MS43X001_CUSTOM/pull/2) with `--map-switch live --bench-select`. All six slot changes passed at 0 RPM. The host used K-line to observe the DME. No diagnostic slot selection, calibration edits or flash writes were sent during the test.
+Use the HRT Live variant or a compatible FW04 H4SW build. The ESP sends MFL frames on GPIO27. Read the selected slot separately over K-line.
 
-The tested image had SHA-256 `d2ead922a89752d3fe7229299b77a4b97b38444fc02c22d6604380fdbcbd8883`. The three profiles had identical calibration values. This test checked the decoded input and the actual slot selection in RAM. Different map values were checked in software.
+## Connections
 
-**Bench only.** Disconnect the engine, actuators, sensors, real steering wheel and vehicle harness. Use a fused, current-limited supply. Power off and unplug USB before changing connections. The transistor circuit shares a reference with the DME and provides no electrical isolation. Never send 12 V to an ESP32 pin.
+Power off the isolated DME and unplug USB before wiring. Disconnect engine loads, actuators and the vehicle harness.
 
-## What to build
+| Connection | Value |
+|---|---|
+| GPIO27 to BC337-25 base | 2 kΩ total |
+| Base to emitter | 10 kΩ |
+| Emitter | ESP GND and verified common return |
+| Collector | **X60004 pin 27** on the 40-pin connector |
+| X60004 pin 26 to pin 27 | **5 kΩ total** to fused ignition power, using two 10 kΩ resistors in parallel |
 
-![GPIO27 drives a BC337 base through 2 kΩ. A 10 kΩ resistor links base to emitter. The collector goes to X60004 pin 27. Two parallel 10 kΩ pull-ups link pin 27 to the fused pin 26 ignition feed.](wheel-input.svg)
+**Never bridge pins 26 and 27 with a wire.** Keep ignition voltage away from ESP pins and the crank and cam inputs. X60003 pin 27 is oil temperature. Check the [MS43 pin assignments](https://www.ms4x.net/wiki/Siemens_MS43_Pinout).
 
-1. Verify the [BC337-25 pinout for the actual part](https://www.onsemi.com/pdf/datasheet/bc337-fsc-d.pdf). Check the driver with the DME disconnected using the [dummy load test](wiring.md#check-the-driver-without-the-ecu) and substitute GPIO27 for GPIO25. Remove all temporary collector loads and 3.3 V leads afterward.
-2. On the [40-pin X60004 connector](https://etk.club/eba_docs/284en.pdf#page=7), pin 27 takes the wheel signal. The [MS43 pin table](https://www.ms4x.net/wiki/Siemens_MS43_Pinout) identifies pin 26 as the ignition feed. Check the molded numbers carefully. The ECU and harness views mirror one another.
-3. For this bench only, the pull-up was **5 kΩ total** between the fused ignition feed and the collector. Each of the two 10 kΩ resistors spans the same two points. Never bridge the pins with a plain wire. The 10 kΩ resistor between base and emitter is a third, separate part.
-4. Use a verified common signal reference for the ESP ground and emitter. Check the ground difference first, including any path through USB. The specific return used on the bench was not independently measured. Avoid adding jumpers between sensor returns. Keep wheel pull-ups away from the crank and cam lines.
-
-At 11.97 V on the ignition feed, pin 27 measured 0 V unloaded, 7.78 V with a 10 kΩ pull-up and 9.47 V with a 5 kΩ pull-up. A simple divider model gives 18.6–18.9 kΩ of effective pull-down. These are DC readings on one unit. No scope measurement of input thresholds, rise time or noise margin was made.
+![GPIO27 interface and pull-up on the 40-pin X60004 connector](wheel-input.svg)
 
 ## Startup matters
 
-The first test started with the DME already powered and the wheel learned. Its capture register returned 35 distinct values during neutral transmission. The received byte alternated between `FE` and `FF` across 53 samples, but the decoded button stayed at 0 and P1567 was present. A learned wheel can time out when its messages stop.
+1. Start the ESP with the DME off. Verify the [switch profile](switch-bench.md#build-the-switch-profile) with `HELP` at 115200 baud.
+2. Send `WHEEL`, then power the DME. Have the host send the next burst immediately after each `Stopped` reply. Use `WHEEL` between selections. A new command during a burst cancels it.
+3. Check for 0 RPM, released button code 7, cruise off, throttle released and an empty overlay. A learned wheel can log P1567 if the neutral stream is absent.
+4. Send one command from the table. Confirm the preview and selected slot using a separate reader. For combined commands, wait for zero RPM during the following neutral burst.
+5. Keep neutral frames active until the DME is off. Send `STOP` to cancel the burst. After `Stopped`, send `STOP` again to confirm `Idle`.
 
-We kept sending neutral frames while the DME was power-cycled. After startup the DME reported 7 for released and the wheel fault records were clear. Start the wheel **before** switching on the DME, keep sending through the test, then turn the DME off before ending the wheel signal. Simply sending another isolated command after a long pause may leave the decoder inactive.
+## Commands and results
 
-## Repeating the zero-RPM test
+| Crank RPM | Forward | Reverse | Additional outputs |
+|---:|---|---|---|
+| 0 | `NEXT` | `PREV` | None |
+| 850 | `NEXT850` | `PREV850` | Crank and both cams |
+| 1,000 | `NEXT1000` | `PREV1000` | Crank and both cams |
 
-Use the [classic ESP32 switch profile](switch-bench.md#build-the-switch-profile). Leave the crank, cam and pedal outputs idle. Use the ESP serial port at 115200 baud with one newline per command. Use a separate diagnostic reader to observe the DME.
+Each command takes 9.37 seconds. At each speed the DME confirmed **1 → 2 → 3 → 1** forward and **1 → 3 → 2 → 1** reverse. All 18 final previews matched their selected slots. The three profiles held identical calibrations. These tests verify selection in RAM.
 
-1. With the DME off, power the ESP over USB. Check that `HELP` lists GPIO27 for the wheel. Send `WHEEL` for neutral, then power up the DME.
-2. Keep the stream going. Our host waited for `Stopped` at the end of each 9.37 s burst and immediately sent the next command. Use `WHEEL` between requests. A command sent during a burst cancels it.
-3. Check that cruise is off, the throttle is released, RPM is zero and the overlay is empty. Wait for the DME to report button 7. Drop back to the startup check if the value stays at 0.
-4. Send `NEXT` for each forward step and `PREV` for each reverse step. Read the menu, preview and selected slot from the DME separately. The ESP reports transmission completion only.
-5. Keep neutral frames running until the DME is off. Send `STOP` to the ESP and confirm it returns to idle. If communication fails, switch off bench power.
+After a power cycle, sending `STOP` before the first button press cancelled `NEXT850` at 1.88 s and `PREV1000` at 1.92 s. Both returned to 0 RPM in slot 1. [Early-stop results](wheel-stop.csv)
 
-## What the DME reported
-
-| Request | Confirmed slots | Decoded button sequence |
-|---|---|---|
-| Three NEXT commands | 1 → 2 → 3 → 1 | 7, 2, 4, 7, 2, 7, 2, 4, 7 |
-| Three PREV commands | 1 → 3 → 2 → 1 | 7, 2, 4, 7, 3, 7, 2, 4, 7 |
-
-The DME reported 7 for released, 2 for plus, 4 for a held plus and 3 for minus. All six previews matched the subsequent selection. The final connected check showed slot 1, closed menu, zero RPM, 1,264 bytes free and no active session. The three wheel fault records were clear while neutral was still running. Fault memory was not read after shutdown. The bench had a crank circuit fitted, but the crank and cam outputs stayed idle for every physical wheel test.
+The DME button values were 7 released, 2 plus, 4 held plus and 3 minus. Each sequence used a long plus press to open the menu, a direction tap and a long plus press to confirm. [HRT Live controls](https://github.com/HRT-Bin/MS43-Map-Switch-Patcher/tree/R1.2#switching-slots-in-the-car) · [Frame timing](../Crank60_2/WheelPattern.h)

@@ -27,24 +27,37 @@ sealed class ShaftTrace
         Drive(0);
     }
 
-    void Drive(int bits)
+    public int Rpm => rpm;
+    public void Release() => Drive(0);
+
+    void Drive(int bits, bool includeExhaust = true)
     {
         bool crank = (bits & 1) == 0;
         m.Board.Drive(2, 15, crank);
         m.Board.Drive(3, 0, crank);
         m.Board.Drive(3, 2, crank);
         m.Board.Drive(2, 14, (bits & 2) == 0);
-        m.Board.Drive(2, 13, (bits & 4) == 0);
+        if (includeExhaust) m.Board.Drive(2, 13, (bits & 4) == 0);
     }
 
-    public void Schedule(ulong epoch, long firstUs, long limitUs)
+    public void Schedule(ulong epoch, long firstUs, long limitUs, int exhaustDelayUs = 0)
     {
+        if (exhaustDelayUs < 0 || (exhaustDelayUs != 0 && firstUs != 0))
+            throw new ArgumentException("Delayed exhaust requires a complete trace from time zero");
+        int previousExhaust = 0;
         for (long offset = firstUs / period * period; offset < limitUs; offset += period)
             foreach (var edge in edges)
             {
                 long us = offset + edge[0];
-                if (us >= firstUs && us < limitUs)
-                    m.Scheduler.Schedule(epoch + (ulong)us*hz/1_000_000, "shaft", () => Drive(edge[1]));
+                if (us < firstUs || us >= limitUs) continue;
+                m.Scheduler.Schedule(epoch + (ulong)us*hz/1_000_000, "shaft",
+                    () => Drive(edge[1], exhaustDelayUs == 0));
+                if (exhaustDelayUs == 0 || (edge[1] & 4) == previousExhaust) continue;
+                previousExhaust = edge[1] & 4;
+                long delayed = us + exhaustDelayUs;
+                if (delayed < limitUs)
+                    m.Scheduler.Schedule(epoch + (ulong)delayed*hz/1_000_000, "exhaust",
+                        () => m.Board.Drive(2, 13, (edge[1] & 4) == 0));
             }
     }
 

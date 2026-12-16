@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 1000 1414" role="img">
 <title>Intake transistor test</title>
-<desc>Isolated bench reference. Example output stages and connector references, pending electrical checks.</desc>
+<desc>Standalone MS43 bench. Disconnect engine loads and remove power before wiring.</desc>
 <rect x="0" y="0" width="1000" height="1414" rx="0" fill="white" stroke="none" stroke-width="2"/>
 <rect x="0" y="0" width="1000" height="10" rx="0" fill="#007662" stroke="none" stroke-width="2"/>
 <text x="52" y="63" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#007662" font-weight="700">MS43     /     ESP32 BENCH SIMULATOR</text>
@@ -55,7 +55,7 @@
 <text x="564" y="673" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#102f41" font-weight="650">ESP GND</text>
 <rect x="703" y="530" width="221" height="77" rx="6" fill="#e6f4f0" stroke="none" stroke-width="2"/>
 <text x="813" y="561" text-anchor="middle" font-family="Noto Sans, DejaVu Sans" font-size="23" fill="#007662" font-weight="730">About 3.3 V</text>
-<text x="813" y="590" text-anchor="middle" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#102f41" font-weight="500">Transistor off</text>
+<text x="813" y="590" text-anchor="middle" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#102f41" font-weight="500">Input at GND</text>
 <rect x="52" y="734" width="896" height="370" rx="10" fill="#f1f6f7" stroke="none" stroke-width="2"/>
 <text x="76" y="776" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="22" fill="#007662" font-weight="750">02</text>
 <text x="136" y="776" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="24" fill="#102f41" font-weight="740">Connect the loose input lead to 3V3</text>
@@ -99,12 +99,12 @@
 <text x="564" y="1069" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#102f41" font-weight="650">ESP GND</text>
 <rect x="703" y="926" width="221" height="77" rx="6" fill="#e6f4f0" stroke="none" stroke-width="2"/>
 <text x="813" y="957" text-anchor="middle" font-family="Noto Sans, DejaVu Sans" font-size="23" fill="#007662" font-weight="730">Near 0 V</text>
-<text x="813" y="986" text-anchor="middle" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#102f41" font-weight="500">Transistor on</text>
+<text x="813" y="986" text-anchor="middle" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#102f41" font-weight="500">Input at 3V3</text>
 <text x="52" y="1163" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="23" fill="#007662" font-weight="700">03</text>
 <text x="114" y="1163" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="27" fill="#102f41" font-weight="700">Before reconnecting</text>
 <text x="53" y="1210" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="21" fill="#102f41" font-weight="400">Unplug USB. Remove the temporary 1 kΩ and all 3V3 jumpers. Keep the</text>
 <text x="53" y="1245" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="21" fill="#102f41" font-weight="400">10 kΩ on the transistor and the 2 kΩ in the input wire. GPIO26 stays empty</text>
 <text x="53" y="1280" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="21" fill="#102f41" font-weight="400">until the test is complete. Never connect 3V3 directly to a GPIO or the DME.</text>
 <polyline points="52,1338 948,1338" stroke="#d6e0e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
-<text x="52" y="1374" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#416075" font-weight="550">B = base       C = collector       E = emitter       Check the pin order for the actual part.</text>
+<text x="52" y="1374" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#416075" font-weight="550">Static check only   /   DME disconnected   /   No external supply</text>
 </svg>

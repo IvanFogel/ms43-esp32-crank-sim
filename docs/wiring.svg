@@ -1,53 +1,71 @@
-<svg role="img" aria-labelledby="title description" xmlns="http://www.w3.org/2000/svg" width="1240" height="880" viewBox="0 0 1240 880">
-<title id="title">ESP32 to Siemens MS43 open-collector crank signal</title>
-<desc id="description">GPIO25 connects to the BC337-25 base through 2 kilohms total. Use one 2 kilohm resistor or two 1 kilohm resistors in series as shown. A separate 10 kilohm resistor connects base to emitter. The emitter joins ESP32 ground and X60003 pin 21. The collector goes to X60003 pin 8. Keep the ECU disconnected from all actuators.</desc>
-<rect width="1240" height="880" fill="#eff3f5"/>
-<style>
-text{font-family:"DejaVu Sans",sans-serif;fill:#162f44} .title{font-size:35px;font-weight:bold} .cap{font-size:16px;fill:#006b66;font-weight:bold;letter-spacing:1.75px} .body{font-size:18px} .label{font-size:20px;font-weight:bold} .wire{stroke:#00766d;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none} .gnd{stroke:#344e69;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none} .base{stroke:#984810;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}.small{font-size:16px}.white{fill:white}
-</style>
-<text class="cap" x="48" y="46">MS43  /  60-2 CRANK SIGNAL  /  UNLOADED BENCH ONLY</text>
-<text class="title" x="46" y="93">ESP32 to MS43  •  Open-collector driver</text>
-<text class="body" x="48" y="128">We used two 1 kΩ resistors in series because we had them on hand. A single 2 kΩ resistor can replace both.</text>
-<rect x="36" y="157" width="1168" height="489" rx="18" fill="#fff" stroke="#cad8df"/>
-<rect x="63" y="241" width="209" height="355" rx="12" fill="#e1f3f1"/>
-<text class="label" x="81" y="275">Classic ESP32</text>
-<text x="81" y="306" class="body">USB powered</text>
-<text class="label" x="81" y="428">GPIO25</text>
-<text class="small" x="81" y="455">IO25 or D25</text>
-<text class="label" x="81" y="559">GND</text>
-<rect x="919" y="241" width="255" height="355" rx="12" fill="#e7eef6"/>
-<text class="label" x="941" y="275">MS43 • X60003</text><text x="941" y="302" class="body">52-pin connector</text>
-<text class="label" x="941" y="363">Pin 8 • P_KWG</text>
-<text x="941" y="390" class="small">Crank signal</text><text x="941" y="414" class="small">4.94 V on test ECU</text>
-<text class="label" x="941" y="559">Pin 21 • M_KWG</text>
-<text class="small" x="941" y="584">Crank sensor ground</text>
-<path d="M602 306V364H483V191H865V356H919" class="wire"/>
-<path d="M730 302V552H919M730 552H272" class="gnd"/>
-<path d="M666 305V421H478l-7 -10 -12 20 -12 -20 -12 20 -12 -20 -12 20 -7 -10H380l-7 -10 -12 20 -12 -20 -12 20 -12 -20 -12 20 -7 -10H272" class="base"/>
-<path class="base" d="M557 421V448l-11 7 22 12 -22 12 22 12 -22 12 22 12 -11 7V533"/>
-<path class="gnd" d="M557 533V552"/>
-<circle cx="557" cy="421" r="6" fill="#984810"/><circle cx="557" cy="552" r="6" fill="#344e69"/><circle cx="730" cy="552" r="6" fill="#344e69"/>
-<circle cx="919" cy="356" r="7" fill="#00766d"/><circle cx="919" cy="552" r="7" fill="#344e69"/><circle cx="272" cy="552" r="7" fill="#344e69"/><circle cx="272" cy="421" r="7" fill="#984810"/>
-<text x="321" y="394" class="body">1 kΩ</text><text x="418" y="394" class="body">1 kΩ</text>
-<text x="390" y="463" text-anchor="middle" class="label">2 kΩ total</text>
-<text x="390" y="490" text-anchor="middle" class="small">One 2 kΩ resistor or</text>
-<text x="390" y="512" text-anchor="middle" class="small">two 1 kΩ in series</text>
-<text x="585" y="488" class="label">10 kΩ</text><text x="585" y="512" class="small">B to E</text>
-<text x="288" y="253" class="label">Flat face</text><text x="288" y="278" class="body">toward you</text>
-<text x="288" y="309" class="small">Legs down</text>
-<rect x="569" y="221" width="194" height="110" rx="13" fill="#243646"/>
-<text x="666" y="257" text-anchor="middle" class="label white">BC337-25</text>
-<text x="601" y="304" text-anchor="middle" class="label white">C</text>
-<text x="666" y="304" text-anchor="middle" class="label white">B</text>
-<text x="730" y="304" text-anchor="middle" class="label white">E</text>
-<text x="512" y="353" class="small">Collector</text>
-<text x="612" y="397" class="small">Base</text>
-<text x="747" y="397" class="small">Emitter</text>
-<text x="311" y="603" class="body">Shared ground • do not apply external voltage to pin 8</text>
-<rect x="36" y="667" width="1168" height="181" rx="15" fill="#fff3de" stroke="#ebd5af"/>
-<text x="64" y="702" class="label" style="fill:#783800">Switch off both supplies before wiring. Disconnect every actuator and engine load.</text>
-<text x="64" y="738" class="body">1. Check the transistor datasheet. The drawing shows the onsemi C–B–E package, flat face forward.</text>
-<text x="64" y="770" class="body">2. Follow the molded numbers on X60003. Remove any temporary resistor across pins 8 and 21.</text>
-<text x="64" y="802" class="body">3. Keep the 10 kΩ between base and emitter. Never wire an ESP32 GPIO directly to the ECU signal.</text>
-<text x="64" y="831" class="small">Verified on a classic ESP32. ESP32-S3 and ESP32-C3 builds use GPIO4 and have only been compile-tested.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 1000 1414" role="img">
+<title>Crank signal</title>
+<desc>Classic ESP32   /   115200 baud   /   LF     •     ESP32-S3 and C3 use GPIO4, compile only</desc>
+<rect x="0" y="0" width="1000" height="1414" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="10" rx="0" fill="#007662" stroke="none" stroke-width="2"/>
+<text x="52" y="63" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#007662" font-weight="700">MS43     /     ESP32 BENCH SIMULATOR</text>
+<text x="948" y="63" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans" font-size="19" fill="#416075" font-weight="600">X60003   /   52 PINS</text>
+<text x="50" y="127" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="46" fill="#102f41" font-weight="750">Crank signal</text>
+<text x="52" y="168" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="22" fill="#416075" font-weight="400">Classic ESP32   /   BC337-25   /   Siemens MS43</text>
+<polyline points="52,195 948,195" stroke="#d6e0e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<rect x="52" y="215" width="896" height="96" rx="7" fill="#fff2e8" stroke="none" stroke-width="2"/>
+<rect x="52" y="215" width="6" height="96" rx="1" fill="#ba5921" stroke="none" stroke-width="2"/>
+<text x="76" y="252" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#973b1d" font-weight="700">Switch off bench power and unplug USB before changing connections.</text>
+<text x="76" y="284" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#973b1d" font-weight="400">Disconnect all engine loads and actuators. Never connect GPIO directly to the DME.</text>
+<text x="52" y="368" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="23" fill="#007662" font-weight="700">01</text>
+<text x="114" y="368" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="27" fill="#102f41" font-weight="700">GPIO25 to X60003 pin 8</text>
+<rect x="52" y="402" width="896" height="370" rx="10" fill="#f1f6f7" stroke="none" stroke-width="2"/>
+<text x="82" y="450" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#007662" font-weight="750">ESP32</text>
+<text x="918" y="450" text-anchor="end" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#007662" font-weight="750">MS43   /   X60003</text>
+<text x="80" y="544" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="21" fill="#135da1" font-weight="700">GPIO25</text>
+<polyline points="96,570 483,570" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<circle cx="96" cy="570" r="6" stroke="#102f41" stroke-width="2.5" fill="white"/>
+<rect x="204" y="558" width="100" height="24" rx="1" fill="white" stroke="#102f41" stroke-width="3"/>
+<text x="254.0" y="545" text-anchor="middle" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="600">2 kΩ</text>
+<text x="254" y="617" text-anchor="middle" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#416075" font-weight="550">or 2 × 1 kΩ</text>
+<polyline points="347,570 347,704 553,704 553,629" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<rect x="335" y="601" width="24" height="72" rx="1" fill="white" stroke="#102f41" stroke-width="3"/>
+<text x="370" y="644.0" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="600">10 kΩ</text>
+<circle cx="347" cy="570" r="5" stroke="#102f41" stroke-width="2.5" fill="#102f41"/>
+<circle cx="553" cy="704" r="5" stroke="#102f41" stroke-width="2.5" fill="#102f41"/>
+<circle cx="534" cy="570" r="51" stroke="#102f41" stroke-width="2.5" fill="white"/>
+<polyline points="483,570 521,570" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="521,545 521,595" stroke="#102f41" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="521,557 553,532 553,511" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="521,583 553,608 553,629" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<polyline points="539,605 553,608 547,594" stroke="#102f41" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="467" y="558" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#416075" font-weight="700">B</text>
+<text x="567" y="524" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#416075" font-weight="700">C</text>
+<text x="567" y="629" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#416075" font-weight="700">E</text>
+<polyline points="553,511 760,511" stroke="#007662" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<circle cx="760" cy="511" r="6" stroke="#102f41" stroke-width="2.5" fill="white"/>
+<text x="786" y="518" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="22" fill="#102f41" font-weight="740">8   Crank</text>
+<text x="624" y="585" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="650">BC337-25</text>
+<polyline points="96,704 347,704" stroke="#102f41" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<circle cx="96" cy="704" r="6" stroke="#102f41" stroke-width="2.5" fill="white"/>
+<text x="80" y="677" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="21" fill="#135da1" font-weight="700">GND</text>
+<polyline points="553,704 760,704" stroke="#007662" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<circle cx="760" cy="704" r="6" stroke="#102f41" stroke-width="2.5" fill="white"/>
+<text x="786" y="711" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="22" fill="#102f41" font-weight="740">21   Return</text>
+<text x="52" y="837" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="23" fill="#007662" font-weight="700">02</text>
+<text x="114" y="837" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="27" fill="#102f41" font-weight="700">Connections</text>
+<rect x="52" y="863" width="896" height="56" rx="6" fill="#f1f6f7" stroke="none" stroke-width="2"/>
+<text x="75" y="899" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#007662" font-weight="730">Base</text>
+<text x="251" y="899" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="400">GPIO25 through 2 kΩ total, plus 10 kΩ to emitter.</text>
+<rect x="52" y="925" width="896" height="56" rx="6" fill="#f1f6f7" stroke="none" stroke-width="2"/>
+<text x="75" y="961" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#007662" font-weight="730">Collector</text>
+<text x="251" y="961" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="400">X60003 pin 8. No external pull-up or 12 V feed.</text>
+<rect x="52" y="987" width="896" height="56" rx="6" fill="#f1f6f7" stroke="none" stroke-width="2"/>
+<text x="75" y="1023" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#007662" font-weight="730">Emitter</text>
+<text x="251" y="1023" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="400">ESP GND and X60003 pin 21. Check the ground before wiring.</text>
+<text x="52" y="1110" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="23" fill="#007662" font-weight="700">03</text>
+<text x="114" y="1110" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="27" fill="#102f41" font-weight="700">Serial commands</text>
+<text x="64" y="1167" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="20" fill="#007662" font-weight="650">BENCH850</text>
+<text x="251" y="1167" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="400">850 RPM, crank only, up to 15 seconds.</text>
+<text x="64" y="1225" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="20" fill="#007662" font-weight="650">BENCH1000</text>
+<text x="251" y="1225" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="400">1,000 RPM, crank only, up to 15 seconds.</text>
+<text x="64" y="1283" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="20" fill="#007662" font-weight="650">STOP</text>
+<text x="251" y="1283" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="400">Return to idle. Confirm zero RPM with the diagnostic reader.</text>
+<polyline points="52,1338 948,1338" stroke="#d6e0e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="52" y="1374" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#416075" font-weight="550">Classic ESP32   /   115200 baud   /   LF     •     ESP32-S3 and C3 use GPIO4, compile only</text>
 </svg>

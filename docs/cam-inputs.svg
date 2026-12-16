@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 1000 1414" role="img">
 <title>Intake and exhaust cam signals</title>
-<desc>Isolated bench reference. Example output stages and connector references, pending electrical checks.</desc>
+<desc>Standalone MS43 bench. Disconnect engine loads and remove power before wiring.</desc>
 <rect x="0" y="0" width="1000" height="1414" rx="0" fill="white" stroke="none" stroke-width="2"/>
 <rect x="0" y="0" width="1000" height="10" rx="0" fill="#007662" stroke="none" stroke-width="2"/>
 <text x="52" y="63" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#007662" font-weight="700">MS43     /     ESP32 BENCH SIMULATOR</text>
-<text x="948" y="63" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans" font-size="19" fill="#416075" font-weight="600">X60003   /   52 PINS     03   /   04</text>
+<text x="948" y="63" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans" font-size="19" fill="#416075" font-weight="600">X60003   /   52 PINS</text>
 <text x="50" y="127" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="46" fill="#102f41" font-weight="750">Intake and exhaust cam signals</text>
 <text x="52" y="168" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="22" fill="#416075" font-weight="400">Two independent BC337-25 stages for the isolated MS43 bench.</text>
 <polyline points="52,195 948,195" stroke="#d6e0e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
@@ -94,9 +94,9 @@
 <text x="238" y="1187" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#102f41" font-weight="650">Red 2   /   Black 15</text>
 <text x="910" y="1187" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans" font-size="18" fill="#416075" font-weight="500">__________ V</text>
 <text x="53" y="1240" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#973b1d" font-weight="600">Keep pins 15 and 18 separate during measurement. Leave out the wheel pull-up.</text>
-<text x="53" y="1275" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#102f41" font-weight="400">Verify the exact transistor package before wiring. B controls the switch, C is the</text>
-<text x="53" y="1304" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#102f41" font-weight="400">signal and E is its return. Total parts for both cams are 2 BC337s, 4 × 1 kΩ, 2 × 10 kΩ.</text>
+<text x="53" y="1275" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#102f41" font-weight="400">Both emitter returns go to ESP GND and the existing X60003 pin 21 return.</text>
+<text x="53" y="1304" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#102f41" font-weight="400">Per cam, use one BC337-25, 2 kΩ total in the GPIO lead and 10 kΩ across B and E.</text>
 <polyline points="52,1338 948,1338" stroke="#d6e0e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
-<text x="52" y="1374" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#416075" font-weight="500">USB-only development board   /   Classic ESP32   /   115200 baud   /   LF</text>
+<text x="52" y="1374" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#416075" font-weight="500">Classic ESP32   /   115200 baud   /   LF</text>
 <text x="948" y="1374" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans" font-size="17" fill="#007662" font-weight="700">STOP   releases all outputs</text>
 </svg>

@@ -1,0 +1,3 @@
+command,rpm,rpm_samples,sync_state,crank_captures,intake_captures,exhaust_captures,stop_sent_s,confirmed_slot,duration_s,rpm_after
+NEXT850,850,5,2,5,5,5,1.88156,1,1.89189,0
+PREV1000,1000,5,2,5,5,5,1.92331,1,1.94096,0

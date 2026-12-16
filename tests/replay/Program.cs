@@ -2,6 +2,11 @@
 // Logic replay for an unloaded, modelled ECU. No serial or GPIO access.
 using Ms43Sim.Core;
 
+if (args is [var image, var slow, "cam-temperature", var fast])
+{
+    CamTemperature.Run(image, slow, fast);
+    return;
+}
 if (args is [var fw, var trace, "hrt-pedal" or "bench-pedal"])
 {
     new SwitchInputs(fw, args[2] == "bench-pedal").Pedal(trace);

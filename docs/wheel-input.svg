@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 1000 1414" role="img">
 <title>Steering wheel input</title>
-<desc>Isolated bench reference. Example output stages and connector references, pending electrical checks.</desc>
+<desc>Standalone MS43 bench. Disconnect engine loads and remove power before wiring.</desc>
 <rect x="0" y="0" width="1000" height="1414" rx="0" fill="white" stroke="none" stroke-width="2"/>
 <rect x="0" y="0" width="1000" height="10" rx="0" fill="#007662" stroke="none" stroke-width="2"/>
 <text x="52" y="63" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#007662" font-weight="700">MS43     /     ESP32 BENCH SIMULATOR</text>
-<text x="948" y="63" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans" font-size="19" fill="#416075" font-weight="600">X60004   /   40 PINS     02   /   04</text>
+<text x="948" y="63" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans" font-size="19" fill="#416075" font-weight="600">X60004   /   40 PINS</text>
 <text x="50" y="127" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="46" fill="#102f41" font-weight="750">Steering wheel input</text>
-<text x="52" y="168" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="22" fill="#416075" font-weight="400">HRT Live controls at 0 RPM   /   MS43X001 FW04 bench build D2EAD922</text>
+<text x="52" y="168" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="22" fill="#416075" font-weight="400">HRT Live   /   0, 850 and 1,000 RPM   /   MS43X001 FW04 H4SW</text>
 <polyline points="52,195 948,195" stroke="#d6e0e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
 <rect x="52" y="215" width="896" height="96" rx="7" fill="#fff2e8" stroke="none" stroke-width="2"/>
 <rect x="52" y="215" width="6" height="96" rx="1" fill="#ba5921" stroke="none" stroke-width="2"/>
 <text x="76" y="252" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#973b1d" font-weight="700">Isolated bench only. Disconnect all engine loads before powering up.</text>
-<text x="76" y="284" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#973b1d" font-weight="400">Remove the dummy load. Keep the two 10 kΩ pull-ups between the two DME pins.</text>
+<text x="76" y="284" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#973b1d" font-weight="400">5 kΩ total between X60004 pins 26 and 27. Never bridge the pins with wire.</text>
 <text x="52" y="364" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="23" fill="#007662" font-weight="700">01</text>
-<text x="114" y="364" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="27" fill="#102f41" font-weight="700">The circuit that worked on one MS43</text>
+<text x="114" y="364" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="27" fill="#102f41" font-weight="700">GPIO27 to X60004 pin 27</text>
 <rect x="52" y="392" width="896" height="436" rx="10" fill="#f1f6f7" stroke="none" stroke-width="2"/>
 <text x="82" y="450" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="22" fill="#135da1" font-weight="700">Classic ESP32</text>
 <text x="573" y="443" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#973b1d" font-weight="700">X60004 pin 26   /   fused ignition +12 V</text>
@@ -57,19 +57,19 @@
 <text x="79" y="763" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#416075" font-weight="600">ESP GND</text>
 <text x="562" y="713" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#102f41" font-weight="700">BC337-25</text>
 <text x="565" y="763" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="18" fill="#416075" font-weight="600">Verified common return</text>
-<text x="78" y="882" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="400">The base takes 2 kΩ in series. Two 1 kΩ parts work. The separate 10 kΩ from base</text>
-<text x="78" y="914" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="400">to emitter keeps the switch off at reset. Check the transistor pinout before use.</text>
+<text x="78" y="882" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="400">Use 2 kΩ from GPIO27 to base and 10 kΩ from base to emitter.</text>
+<text x="78" y="914" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="400">For the 5 kΩ pull-up, use two 10 kΩ resistors in parallel as shown.</text>
 <text x="52" y="983" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="23" fill="#007662" font-weight="700">02</text>
 <text x="114" y="983" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="27" fill="#102f41" font-weight="700">Start the wheel before the DME</text>
-<text x="53" y="1027" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="400">Send WHEEL for neutral. As each burst ends, send the next one promptly. Keep</text>
-<text x="53" y="1060" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="400">neutral frames present across key-on. Check the released button code is 7.</text>
-<text x="53" y="1100" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="400">NEXT advances one slot. PREV goes back. Use these commands at 0 RPM and</text>
-<text x="53" y="1133" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="400">read the selected slot separately. Return to WHEEL until the DME is off.</text>
+<text x="53" y="1027" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="400">Send WHEEL before key-on. Repeat immediately after each Stopped reply.</text>
+<text x="53" y="1060" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="400">Check released button code 7. Use WHEEL between selection commands.</text>
+<text x="53" y="1100" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="400">NEXT and PREV run at 0 RPM. Append 850 or 1000 for crank and both cams.</text>
+<text x="53" y="1133" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="400">Read the slot separately. Keep sending WHEEL until the DME is off.</text>
 <rect x="52" y="1170" width="896" height="126" rx="10" fill="#e6f4f0" stroke="none" stroke-width="2"/>
 <text x="79" y="1210" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#007662" font-weight="700">Bench measurements</text>
-<text x="79" y="1242" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#102f41" font-weight="400">Pin 26 measured 11.97 V. Pin 27 measured 0 V open, 7.78 V with a 10 kΩ pull-up</text>
-<text x="79" y="1273" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#102f41" font-weight="400">and 9.47 V with a 5 kΩ pull-up. A silent wheel can set P1567.</text>
+<text x="79" y="1242" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#102f41" font-weight="400">With the driver disconnected, pin 26 measured 11.97 V and the 5 kΩ pull-up</text>
+<text x="79" y="1273" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#102f41" font-weight="400">held pin 27 at 9.47 V. A missing wheel signal can set P1567.</text>
 <polyline points="52,1338 948,1338" stroke="#d6e0e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
-<text x="52" y="1374" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#416075" font-weight="500">USB-only development board   /   Classic ESP32   /   115200 baud   /   LF</text>
+<text x="52" y="1374" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#416075" font-weight="500">Classic ESP32   /   115200 baud   /   LF</text>
 <text x="948" y="1374" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans" font-size="17" fill="#007662" font-weight="700">STOP   releases all outputs</text>
 </svg>

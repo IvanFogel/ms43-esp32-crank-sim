@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 1000 1414" role="img">
 <title>Find the four bench connections</title>
-<desc>Isolated bench reference. Example output stages and connector references, pending electrical checks.</desc>
+<desc>Standalone MS43 bench. Disconnect engine loads and remove power before wiring.</desc>
 <rect x="0" y="0" width="1000" height="1414" rx="0" fill="white" stroke="none" stroke-width="2"/>
 <rect x="0" y="0" width="1000" height="10" rx="0" fill="#007662" stroke="none" stroke-width="2"/>
 <text x="52" y="63" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#007662" font-weight="700">MS43     /     ESP32 BENCH SIMULATOR</text>
 <text x="948" y="63" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans" font-size="19" fill="#416075" font-weight="600">X60003   /   52 PINS</text>
 <text x="50" y="127" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="46" fill="#102f41" font-weight="750">Find the four bench connections</text>
-<text x="52" y="168" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="22" fill="#416075" font-weight="400">Rotate the 52-pin connector until the row with 1 and 13 is at the bottom.</text>
+<text x="52" y="168" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="22" fill="#416075" font-weight="400">X60003   /   Crank, both cams and the common return</text>
 <polyline points="52,195 948,195" stroke="#d6e0e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
 <rect x="52" y="216" width="896" height="96" rx="7" fill="#fff2e8" stroke="none" stroke-width="2"/>
 <rect x="52" y="216" width="6" height="96" rx="1" fill="#ba5921" stroke="none" stroke-width="2"/>
 <text x="76" y="253" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#973b1d" font-weight="700">Match the molded end numbers before counting any positions.</text>
-<text x="76" y="285" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#973b1d" font-weight="400">The plug and socket face opposite ways. Use one view only. Switch all power off.</text>
+<text x="76" y="285" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#973b1d" font-weight="400">Use the drawing that matches the molded numbers. Switch all power off.</text>
 <text x="52" y="355" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="23" fill="#007662" font-weight="700">01</text>
 <text x="114" y="355" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="27" fill="#102f41" font-weight="700">Pin 1 at the bottom right</text>
 <rect x="52" y="385" width="896" height="308" rx="12" fill="#f1f6f7" stroke="none" stroke-width="2"/>
@@ -241,5 +241,5 @@
 <text x="532.5" y="1274" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="23" fill="white" font-weight="750">21</text>
 <text x="577" y="1273" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="21" fill="#102f41" font-weight="650">Common emitter ground</text>
 <polyline points="52,1338 948,1338" stroke="#d6e0e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
-<text x="52" y="1374" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#416075" font-weight="550">Use a separate transistor for every signal. Leave 10, 15, 18, 22 and 23 free on X60003.</text>
+<text x="52" y="1374" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#416075" font-weight="550">Pin 21 is the shared return. Pins 15 and 18 are meter references only.</text>
 </svg>

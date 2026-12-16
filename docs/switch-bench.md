@@ -2,7 +2,7 @@
 
 [Printable diagrams](switch-bench.pdf) · [Test results](verification.md) · [Sketch](../Crank60_2/Crank60_2.ino) · [Project](../README.md)
 
-**Experimental.** The ESP32 pin timing was captured on an unwired board. A [separate physical wheel test](wheel-input.md) confirmed six slot changes on one FW04 bench DME at 0 RPM. Cam recognition, pedal switching and brake interpretation remain simulator results. [Open hardware checks](verification.md#what-remains-unverified)
+**Experimental.** The ESP32 pin timing was captured on an unwired board. A [separate physical wheel test](wheel-input.md) confirmed six slot changes on one FW04 bench DME at 0 RPM. [Physical cam tests](cam-results.md) verified the timing of each input separately. Two working cam stages together, pedal switching and brake interpretation still need hardware verification. [Open hardware checks](verification.md#what-remains-unverified)
 
 For **HRT Live**, start with the wheel output. **HRT Pedal** uses a brake switch and two linked accelerator contacts. Both sequences worked at zero RPM in the emulator. Crank and cams are separate options for running-state tests.
 
@@ -64,9 +64,11 @@ The [HRT R1.2 instructions](https://github.com/HRT-Bin/MS43-Map-Switch-Patcher/t
 
 ## Wheel, crank and cam outputs
 
-See the [physical wheel connection and startup sequence](wheel-input.md), [two-channel cam assembly sheet](cam-inputs.svg) and [cam input measurements](verification.md#cam-input-measurements). The circuit below uses a temporary dummy load.
+See the [wheel connection and startup sequence](wheel-input.md), [X60003 connector views](shaft-pins.svg), [crank and cam wiring](shaft-bench.svg) and [measured cam inputs](verification.md#cam-input-measurements). The circuit below uses a temporary dummy load.
 
 ![Crank, cam and MFL pin guide with transistor and dummy load](wheel-cams.svg)
+
+On the tested bench the three emitters shared ESP ground through the existing crank return on X60003 pin 21. Pins 15 and 18 served as meter references. Verify compatible ground potentials with the actual USB host and supply before connecting. Keep the two sensor returns separate. The [cam guide](cam-bench.pdf) includes a [3.3 V static transistor check](transistor-test.svg) with the DME disconnected. Remove every test load before hookup.
 
 For **each** signal use one BC337-25, **2 kΩ total** in series with the base and **10 kΩ** from base to emitter. Two 1 kΩ resistors in series work for the 2 kΩ. The base is the control terminal. Confirm collector, base and emitter from the actual part's [datasheet](https://www.onsemi.com/pdf/datasheet/bc337-fsc-d.pdf). Never infer pin order from a damaged package.
 

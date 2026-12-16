@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 1000 1414" role="img">
+<title>Find the four bench connections</title>
+<desc>Isolated bench reference. Example output stages and connector references, pending electrical checks.</desc>
+<rect x="0" y="0" width="1000" height="1414" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="10" rx="0" fill="#007662" stroke="none" stroke-width="2"/>
+<text x="52" y="63" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#007662" font-weight="700">MS43     /     ESP32 BENCH SIMULATOR</text>
+<text x="948" y="63" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans" font-size="19" fill="#416075" font-weight="600">X60003   /   52 PINS</text>
+<text x="50" y="127" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="46" fill="#102f41" font-weight="750">Find the four bench connections</text>
+<text x="52" y="168" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="22" fill="#416075" font-weight="400">Rotate the 52-pin connector until the row with 1 and 13 is at the bottom.</text>
+<polyline points="52,195 948,195" stroke="#d6e0e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<rect x="52" y="216" width="896" height="96" rx="7" fill="#fff2e8" stroke="none" stroke-width="2"/>
+<rect x="52" y="216" width="6" height="96" rx="1" fill="#ba5921" stroke="none" stroke-width="2"/>
+<text x="76" y="253" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#973b1d" font-weight="700">Match the molded end numbers before counting any positions.</text>
+<text x="76" y="285" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#973b1d" font-weight="400">The plug and socket face opposite ways. Use one view only. Switch all power off.</text>
+<text x="52" y="355" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="23" fill="#007662" font-weight="700">01</text>
+<text x="114" y="355" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="27" fill="#102f41" font-weight="700">Pin 1 at the bottom right</text>
+<rect x="52" y="385" width="896" height="308" rx="12" fill="#f1f6f7" stroke="none" stroke-width="2"/>
+<rect x="76" y="406" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="106.5" y="444" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#102f41" font-weight="750">52</text>
+<rect x="141" y="406" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="171.5" y="444" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">51</text>
+<rect x="206" y="406" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="236.5" y="444" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">50</text>
+<rect x="271" y="406" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="301.5" y="444" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">49</text>
+<rect x="336" y="406" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="366.5" y="444" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">48</text>
+<rect x="401" y="406" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="431.5" y="444" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">47</text>
+<rect x="466" y="406" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="496.5" y="444" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">46</text>
+<rect x="531" y="406" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="561.5" y="444" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">45</text>
+<rect x="596" y="406" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="626.5" y="444" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">44</text>
+<rect x="661" y="406" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="691.5" y="444" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">43</text>
+<rect x="726" y="406" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="756.5" y="444" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">42</text>
+<rect x="791" y="406" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="821.5" y="444" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">41</text>
+<rect x="856" y="406" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="886.5" y="444" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#102f41" font-weight="750">40</text>
+<rect x="76" y="470" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="106.5" y="508" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#102f41" font-weight="750">39</text>
+<rect x="141" y="470" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="171.5" y="508" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">38</text>
+<rect x="206" y="470" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="236.5" y="508" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">37</text>
+<rect x="271" y="470" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="301.5" y="508" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">36</text>
+<rect x="336" y="470" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="366.5" y="508" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">35</text>
+<rect x="401" y="470" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="431.5" y="508" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">34</text>
+<rect x="466" y="470" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="496.5" y="508" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">33</text>
+<rect x="531" y="470" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="561.5" y="508" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">32</text>
+<rect x="596" y="470" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="626.5" y="508" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">31</text>
+<rect x="661" y="470" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="691.5" y="508" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">30</text>
+<rect x="726" y="470" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="756.5" y="508" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">29</text>
+<rect x="791" y="470" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="821.5" y="508" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">28</text>
+<rect x="856" y="470" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="886.5" y="508" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#102f41" font-weight="750">27</text>
+<rect x="76" y="546" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="106.5" y="584" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#102f41" font-weight="750">26</text>
+<rect x="141" y="546" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="171.5" y="584" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">25</text>
+<rect x="206" y="546" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="236.5" y="584" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">24</text>
+<rect x="271" y="546" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="301.5" y="584" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">23</text>
+<rect x="336" y="546" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="366.5" y="584" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">22</text>
+<rect x="401" y="546" width="61" height="59" rx="6" fill="#172f46" stroke="none" stroke-width="2"/>
+<text x="431.5" y="584" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="white" font-weight="750">21</text>
+<rect x="466" y="546" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="496.5" y="584" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">20</text>
+<rect x="531" y="546" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="561.5" y="584" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">19</text>
+<rect x="596" y="546" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="626.5" y="584" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">18</text>
+<rect x="661" y="546" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="691.5" y="584" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">17</text>
+<rect x="726" y="546" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="756.5" y="584" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">16</text>
+<rect x="791" y="546" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="821.5" y="584" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">15</text>
+<rect x="856" y="546" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="886.5" y="584" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#102f41" font-weight="750">14</text>
+<rect x="76" y="610" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="106.5" y="648" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#102f41" font-weight="750">13</text>
+<rect x="141" y="610" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="171.5" y="648" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">12</text>
+<rect x="206" y="610" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="236.5" y="648" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">11</text>
+<rect x="271" y="610" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="301.5" y="648" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">10</text>
+<rect x="336" y="610" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="366.5" y="648" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">9</text>
+<rect x="401" y="610" width="61" height="59" rx="6" fill="#006c5d" stroke="none" stroke-width="2"/>
+<text x="431.5" y="648" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="white" font-weight="750">8</text>
+<rect x="466" y="610" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="496.5" y="648" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">7</text>
+<rect x="531" y="610" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="561.5" y="648" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">6</text>
+<rect x="596" y="610" width="61" height="59" rx="6" fill="#97520a" stroke="none" stroke-width="2"/>
+<text x="626.5" y="648" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="white" font-weight="750">5</text>
+<rect x="661" y="610" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="691.5" y="648" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">4</text>
+<rect x="726" y="610" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="756.5" y="648" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">3</text>
+<rect x="791" y="610" width="61" height="59" rx="6" fill="#116a8a" stroke="none" stroke-width="2"/>
+<text x="821.5" y="648" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="white" font-weight="750">2</text>
+<rect x="856" y="610" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="886.5" y="648" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#102f41" font-weight="750">1</text>
+<text x="52" y="731" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#416075" font-weight="500">Signals 2, 5 and 8 share a row. Ground 21 sits directly above 8 in this view.</text>
+<text x="52" y="765" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="23" fill="#007662" font-weight="700">02</text>
+<text x="114" y="765" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="27" fill="#102f41" font-weight="700">Pin 1 at the bottom left</text>
+<rect x="52" y="795" width="896" height="308" rx="12" fill="#f1f6f7" stroke="none" stroke-width="2"/>
+<rect x="76" y="816" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="106.5" y="854" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#102f41" font-weight="750">40</text>
+<rect x="141" y="816" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="171.5" y="854" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">41</text>
+<rect x="206" y="816" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="236.5" y="854" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">42</text>
+<rect x="271" y="816" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="301.5" y="854" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">43</text>
+<rect x="336" y="816" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="366.5" y="854" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">44</text>
+<rect x="401" y="816" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="431.5" y="854" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">45</text>
+<rect x="466" y="816" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="496.5" y="854" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">46</text>
+<rect x="531" y="816" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="561.5" y="854" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">47</text>
+<rect x="596" y="816" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="626.5" y="854" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">48</text>
+<rect x="661" y="816" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="691.5" y="854" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">49</text>
+<rect x="726" y="816" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="756.5" y="854" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">50</text>
+<rect x="791" y="816" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="821.5" y="854" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">51</text>
+<rect x="856" y="816" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="886.5" y="854" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#102f41" font-weight="750">52</text>
+<rect x="76" y="880" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="106.5" y="918" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#102f41" font-weight="750">27</text>
+<rect x="141" y="880" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="171.5" y="918" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">28</text>
+<rect x="206" y="880" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="236.5" y="918" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">29</text>
+<rect x="271" y="880" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="301.5" y="918" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">30</text>
+<rect x="336" y="880" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="366.5" y="918" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">31</text>
+<rect x="401" y="880" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="431.5" y="918" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">32</text>
+<rect x="466" y="880" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="496.5" y="918" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">33</text>
+<rect x="531" y="880" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="561.5" y="918" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">34</text>
+<rect x="596" y="880" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="626.5" y="918" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">35</text>
+<rect x="661" y="880" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="691.5" y="918" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">36</text>
+<rect x="726" y="880" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="756.5" y="918" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">37</text>
+<rect x="791" y="880" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="821.5" y="918" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">38</text>
+<rect x="856" y="880" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="886.5" y="918" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#102f41" font-weight="750">39</text>
+<rect x="76" y="956" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="106.5" y="994" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#102f41" font-weight="750">14</text>
+<rect x="141" y="956" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="171.5" y="994" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">15</text>
+<rect x="206" y="956" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="236.5" y="994" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">16</text>
+<rect x="271" y="956" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="301.5" y="994" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">17</text>
+<rect x="336" y="956" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="366.5" y="994" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">18</text>
+<rect x="401" y="956" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="431.5" y="994" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">19</text>
+<rect x="466" y="956" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="496.5" y="994" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">20</text>
+<rect x="531" y="956" width="61" height="59" rx="6" fill="#172f46" stroke="none" stroke-width="2"/>
+<text x="561.5" y="994" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="white" font-weight="750">21</text>
+<rect x="596" y="956" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="626.5" y="994" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">22</text>
+<rect x="661" y="956" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="691.5" y="994" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">23</text>
+<rect x="726" y="956" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="756.5" y="994" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">24</text>
+<rect x="791" y="956" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="821.5" y="994" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">25</text>
+<rect x="856" y="956" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="886.5" y="994" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#102f41" font-weight="750">26</text>
+<rect x="76" y="1020" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="106.5" y="1058" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#102f41" font-weight="750">1</text>
+<rect x="141" y="1020" width="61" height="59" rx="6" fill="#116a8a" stroke="none" stroke-width="2"/>
+<text x="171.5" y="1058" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="white" font-weight="750">2</text>
+<rect x="206" y="1020" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="236.5" y="1058" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">3</text>
+<rect x="271" y="1020" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="301.5" y="1058" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">4</text>
+<rect x="336" y="1020" width="61" height="59" rx="6" fill="#97520a" stroke="none" stroke-width="2"/>
+<text x="366.5" y="1058" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="white" font-weight="750">5</text>
+<rect x="401" y="1020" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="431.5" y="1058" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">6</text>
+<rect x="466" y="1020" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="496.5" y="1058" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">7</text>
+<rect x="531" y="1020" width="61" height="59" rx="6" fill="#006c5d" stroke="none" stroke-width="2"/>
+<text x="561.5" y="1058" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="white" font-weight="750">8</text>
+<rect x="596" y="1020" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="626.5" y="1058" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">9</text>
+<rect x="661" y="1020" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="691.5" y="1058" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">10</text>
+<rect x="726" y="1020" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="756.5" y="1058" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">11</text>
+<rect x="791" y="1020" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="821.5" y="1058" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#416075" font-weight="450">12</text>
+<rect x="856" y="1020" width="61" height="59" rx="6" fill="white" stroke="none" stroke-width="2"/>
+<text x="886.5" y="1058" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="24" fill="#102f41" font-weight="750">13</text>
+<text x="52" y="1141" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#416075" font-weight="500">Signals 2, 5 and 8 share a row. Ground 21 sits directly above 8 in this view.</text>
+<rect x="53" y="1177" width="55" height="50" rx="6" fill="#116a8a" stroke="none" stroke-width="2"/>
+<text x="80.5" y="1211" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="23" fill="white" font-weight="750">2</text>
+<text x="125" y="1210" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="21" fill="#102f41" font-weight="650">Exhaust · GPIO23</text>
+<rect x="505" y="1177" width="55" height="50" rx="6" fill="#97520a" stroke="none" stroke-width="2"/>
+<text x="532.5" y="1211" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="23" fill="white" font-weight="750">5</text>
+<text x="577" y="1210" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="21" fill="#102f41" font-weight="650">Intake · GPIO26</text>
+<rect x="53" y="1240" width="55" height="50" rx="6" fill="#006c5d" stroke="none" stroke-width="2"/>
+<text x="80.5" y="1274" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="23" fill="white" font-weight="750">8</text>
+<text x="125" y="1273" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="21" fill="#102f41" font-weight="650">Crank · GPIO25</text>
+<rect x="505" y="1240" width="55" height="50" rx="6" fill="#172f46" stroke="none" stroke-width="2"/>
+<text x="532.5" y="1274" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans" font-size="23" fill="white" font-weight="750">21</text>
+<text x="577" y="1273" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="21" fill="#102f41" font-weight="650">Common emitter ground</text>
+<polyline points="52,1338 948,1338" stroke="#d6e0e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
+<text x="52" y="1374" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="17" fill="#416075" font-weight="550">Use a separate transistor for every signal. Leave 10, 15, 18, 22 and 23 free on X60003.</text>
+</svg>

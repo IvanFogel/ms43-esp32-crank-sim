@@ -29,14 +29,14 @@ with power off. Each [BC337 stage](cam-inputs.svg) keeps its own 10 kΩ resistor
 between base and emitter and 2 kΩ in series with the GPIO. Leave the wheel
 circuit’s 5 kΩ pull-up off both cam inputs.
 
-These are static meter readings on one DME. The simulator has yet to drive either cam input on this unit. Cam synchronization has only been checked in software.
+The same DME later received each signal separately through one working BC337 stage. The [nine physical test runs](cam-results.md) include crank-only controls, a crossed signal, the corrected intake connection and an exhaust test with intake disconnected. Both cam inputs captured the expected timing individually. The raw exhaust field stayed unchanged at 850 RPM.
 
 ## What remains unverified
 
 These are open hardware checks. Keep the new DME leads disconnected until their electrical requirements are established.
 
 - [ ] **Crank.** Measure collector voltage and edge timing on a scope. The original DME readings establish recognition at the two reference speeds.
-- [ ] **Cams.** Check intake loading and verify the ground reference, levels, polarity and phase after both drivers. Check physical DME cam synchronization and fault status.
+- [ ] **Cams.** Verify both working stages at once, check fresh raw exhaust updates at 850 RPM and measure collector levels, polarity and phase over a full 720° cycle. Check both sensor faults with both signals active.
 - [ ] **Wheel.** Scope the line after the driver, characterize timing margins, and check other firmware variants and hardware. Recheck fault memory after shutdown.
 - [ ] **Accelerator.** Measure both divider outputs at rest and pressed, under the intended load. Check contact bounce and pedal plausibility with both tracks active.
 - [ ] **Brake.** Resolve the brake-test input voltage for the exact harness. Check the isolated relay contacts and both DME brake states. Verify the complete pedal menu sequence only after those checks.

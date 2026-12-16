@@ -12,7 +12,7 @@ A USB-powered ESP32 generates a 60−2 crankshaft signal for an unloaded Siemens
 | Feature | Evidence so far | Still to verify |
 |---|---|---|
 | Crank only, classic ESP32 | **Physical MS43** at 850 and 1,000 RPM, sync state 2, manual stop and return to zero | Scope the collector waveform and check any different board or DME |
-| Intake and exhaust cams | **ESP32 pins** captured in 22 runs. Both [unloaded DME inputs](docs/verification.md#cam-input-measurements) measured 4.93 V | Check driver levels, edge polarity and phase, then verify cam recognition on the DME |
+| Intake and exhaust cams | **ESP32 pins** captured in 22 runs. Both [DME inputs](docs/verification.md#cam-input-measurements) measured 4.93 V unloaded. Exhaust measured 3.95 V with 10 kΩ | Check intake loading, driver levels, edge polarity and phase, then verify cam recognition on the DME |
 | HRT Live steering-wheel controls | **Physical MS43** on FW04 H4SW D2EAD922 at 0 RPM. All six changes and previews verified | Scope the collector and check other builds, boards and combined operation |
 | HRT Pedal accelerator and brake | **ESP32 pins** checked for command timing. Divider voltages, brake logic and slot changes tested in software only | Build the drivers, measure both pedal tracks under load and verify both brake contacts and input levels |
 | Wheel with crank and cams | **ESP32 commands** timed for `NEXT850` and `PREV1000`. Separate traces combined in software | Simultaneous scope capture, real DME synchronization and slot selection |

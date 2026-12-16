@@ -14,10 +14,20 @@ The three calibration profiles were identical. This test verified the input, men
 
 On 16 December 2026 both [X60003 cam inputs](switch-bench.md#pin-guide) measured 4.93 V with the sensors and simulator outputs disconnected. Each reading used its own sensor return on the 52-pin connector.
 
-| Input | Signal (red) | Return (black) | Unloaded |
-|---|---|---|---|
-| Intake | 5 | 18 | 4.93 V |
-| Exhaust | 2 | 15 | 4.93 V |
+| Input | Signal (red) | Return (black) | Unloaded | With 10 kΩ from signal to return |
+|---|---|---|---|---|
+| Intake | 5 | 18 | 4.93 V | Unmeasured |
+| Exhaust | 2 | 15 | 4.93 V | 3.95 V |
+
+On the exhaust input, a simple voltage divider gives an effective pull-up of
+`10 kΩ × (4.93 / 3.95 − 1) ≈ 2.48 kΩ`. This predicts about 2 mA when the driver
+pulls the signal close to ground. The intake design assumes similar bias. Its
+loaded voltage and current are still unknown.
+
+The 10 kΩ resistor across pins 2 and 15 was a temporary meter load. Remove it
+with power off. Each [BC337 stage](cam-inputs.svg) keeps its own 10 kΩ resistor
+between base and emitter and 2 kΩ in series with the GPIO. Leave the wheel
+circuit’s 5 kΩ pull-up off both cam inputs.
 
 These are static meter readings on one DME. The simulator has yet to drive either cam input on this unit. Cam synchronization has only been checked in software.
 
@@ -26,7 +36,7 @@ These are static meter readings on one DME. The simulator has yet to drive eithe
 These are open hardware checks. Keep the new DME leads disconnected until their electrical requirements are established.
 
 - [ ] **Crank.** Measure collector voltage and edge timing on a scope. The original DME readings establish recognition at the two reference speeds.
-- [ ] **Cams.** Measure each input under load. Verify the ground reference, levels, polarity and phase after the drivers, then check physical DME cam synchronization and fault status.
+- [ ] **Cams.** Check intake loading and verify the ground reference, levels, polarity and phase after both drivers. Check physical DME cam synchronization and fault status.
 - [ ] **Wheel.** Scope the line after the driver, characterize timing margins, and check other firmware variants and hardware. Recheck fault memory after shutdown.
 - [ ] **Accelerator.** Measure both divider outputs at rest and pressed, under the intended load. Check contact bounce and pedal plausibility with both tracks active.
 - [ ] **Brake.** Resolve the brake-test input voltage for the exact harness. Check the isolated relay contacts and both DME brake states. Verify the complete pedal menu sequence only after those checks.

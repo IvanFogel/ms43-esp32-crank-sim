@@ -4,15 +4,30 @@
 
 ## Physical MS43 test
 
-The [earlier crank-only test](signal.md#physical-check) used a classic ESP32-D0WD-V3, one transistor interface and one unloaded MS43. The DME reported 850 and 1,000 RPM, sync state 2 and zero RPM after stopping. This is the only DME hardware result in this project. The expanded build has not been run against the physical DME.
+The [earlier crank-only test](signal.md#physical-check) used a classic ESP32-D0WD-V3, one transistor interface and one unloaded MS43. The DME reported 850 and 1,000 RPM, sync state 2 and zero RPM after stopping.
+
+On 16 December 2026 the [wheel-only test](wheel-input.md) used the expanded GPIO27 profile and one FW04 H4SW bench DME (D2EAD922). Its 5 kΩ pull-up gave 9.47 V on pin 27 with the driver disconnected. With neutral frames running at startup the DME decoded release, plus, hold and minus. It previewed and confirmed **1 → 2 → 3 → 1 → 3 → 2 → 1** at 0 RPM. All 896 K-line exchanges in that run passed checksum and command checks. They comprised 893 reads and three status queries. The [six recorded changes](wheel-results.csv) include eight RPM samples per action. No diagnostic slot selection was issued during this test.
+
+The three calibration profiles were identical. This test verified the input, menu and selected slot in RAM. It did not measure different engine outputs or exercise a factory steering wheel.
+
+### Cam input measurements
+
+On 16 December 2026 both [X60003 cam inputs](switch-bench.md#pin-guide) measured 4.93 V with the sensors and simulator outputs disconnected. Each reading used its own sensor return on the 52-pin connector.
+
+| Input | Signal (red) | Return (black) | Unloaded |
+|---|---|---|---|
+| Intake | 5 | 18 | 4.93 V |
+| Exhaust | 2 | 15 | 4.93 V |
+
+These are static meter readings on one DME. The simulator has yet to drive either cam input on this unit. Cam synchronization has only been checked in software.
 
 ## What remains unverified
 
 These are open hardware checks. Keep the new DME leads disconnected until their electrical requirements are established.
 
 - [ ] **Crank.** Measure collector voltage and edge timing on a scope. The original DME readings establish recognition at the two reference speeds.
-- [ ] **Cams.** Confirm the bias and return on both inputs, measure polarity and phase after the drivers, then check physical DME cam synchronization and fault status.
-- [ ] **Wheel.** Confirm the electrical interface to X60004 pin 27. Check the real decoded buttons, menu, slot confirmation and behavior when the finite stream ends.
+- [ ] **Cams.** Measure each input under load. Verify the ground reference, levels, polarity and phase after the drivers, then check physical DME cam synchronization and fault status.
+- [ ] **Wheel.** Scope the line after the driver, characterize timing margins, and check other firmware variants and hardware. Recheck fault memory after shutdown.
 - [ ] **Accelerator.** Measure both divider outputs at rest and pressed, under the intended load. Check contact bounce and pedal plausibility with both tracks active.
 - [ ] **Brake.** Resolve the brake-test input voltage for the exact harness. Check the isolated relay contacts and both DME brake states. Verify the complete pedal menu sequence only after those checks.
 - [ ] **Combined operation.** Capture wheel, crank and both cams simultaneously after their interface stages. Check that the DME stays synchronized during selection, cancellation and stop.

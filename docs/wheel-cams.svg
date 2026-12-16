@@ -4,9 +4,9 @@
 <rect x="0" y="0" width="1000" height="1414" rx="0" fill="white" stroke="none" stroke-width="2"/>
 <rect x="0" y="0" width="1000" height="10" rx="0" fill="#007662" stroke="none" stroke-width="2"/>
 <text x="52" y="63" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#007662" font-weight="700">MS43     /     ESP32 BENCH SIMULATOR</text>
-<text x="948" y="63" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans" font-size="19" fill="#416075" font-weight="600">01   /   02</text>
+<text x="948" y="63" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans" font-size="19" fill="#416075" font-weight="600">01   /   04</text>
 <text x="50" y="127" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="46" fill="#102f41" font-weight="750">Crank, cam and wheel signals</text>
-<text x="52" y="168" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="22" fill="#416075" font-weight="400">Crank tested on one MS43. Cam and wheel response tested in software only.</text>
+<text x="52" y="168" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="22" fill="#416075" font-weight="400">MS43 tests covered crank and wheel separately. Cam response remains simulated.</text>
 <polyline points="52,195 948,195" stroke="#d6e0e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>
 <text x="52" y="245" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="23" fill="#007662" font-weight="700">01</text>
 <text x="114" y="245" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="27" fill="#102f41" font-weight="700">Signal pins and connector references</text>
@@ -33,7 +33,7 @@
 <text x="215" y="499" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="21" fill="#102f41" font-weight="600">MFL wheel buttons</text>
 <text x="489" y="499" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="20" fill="#102f41" font-weight="500">X60004 / 27</text>
 <text x="739" y="499" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="20" fill="#102f41" font-weight="500">Verify ground</text>
-<text x="52" y="554" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#973b1d" font-weight="650">GPIO timing checked on ESP32. Leave the unverified cam and wheel interfaces disconnected.</text>
+<text x="52" y="554" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#973b1d" font-weight="650">Use the wheel circuit on page 2. Check both cam inputs before wiring them.</text>
 <text x="52" y="613" text-anchor="start" font-family="JetBrains Mono, DejaVu Sans" font-size="23" fill="#007662" font-weight="700">02</text>
 <text x="114" y="613" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="27" fill="#102f41" font-weight="700">One NPN per signal    /    dummy load only</text>
 <rect x="52" y="641" width="896" height="331" rx="10" fill="#f1f6f7" stroke="none" stroke-width="2"/>

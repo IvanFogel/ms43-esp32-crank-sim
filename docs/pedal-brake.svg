@@ -4,7 +4,7 @@
 <rect x="0" y="0" width="1000" height="1414" rx="0" fill="white" stroke="none" stroke-width="2"/>
 <rect x="0" y="0" width="1000" height="10" rx="0" fill="#007662" stroke="none" stroke-width="2"/>
 <text x="52" y="63" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="19" fill="#007662" font-weight="700">MS43     /     ESP32 BENCH SIMULATOR</text>
-<text x="948" y="63" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans" font-size="19" fill="#416075" font-weight="600">02   /   02</text>
+<text x="948" y="63" text-anchor="end" font-family="JetBrains Mono, DejaVu Sans" font-size="19" fill="#416075" font-weight="600">04   /   04</text>
 <text x="50" y="127" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="46" fill="#102f41" font-weight="750">Two-position pedal and brake</text>
 <text x="52" y="168" text-anchor="start" font-family="Noto Sans, DejaVu Sans" font-size="22" fill="#416075" font-weight="400">GPIO timing tested on ESP32. Pedal voltages and DME response simulated only.</text>
 <polyline points="52,195 948,195" stroke="#d6e0e4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="none"/>

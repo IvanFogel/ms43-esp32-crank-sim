@@ -2,7 +2,7 @@
 
 A USB-powered ESP32 generates a 60−2 crankshaft signal for an unloaded Siemens MS43. The default sketch starts idle and produces 850 or 1,000 RPM for up to 15 seconds. An experimental build adds fixed cam signals and controls for [HRT R1.2](https://github.com/HRT-Bin/MS43-Map-Switch-Patcher/tree/R1.2#switching-slots-in-the-car).
 
-**Only the original crank-only setup has been tested on a physical MS43.** Both speeds synchronized on one bench ECU and returned to zero on stop. All cam recognition and HRT slot changes described here were observed in the **software emulator**.
+**Physical MS43 results.** Crank-only tests synchronized at 850 and 1,000 RPM. In a separate [steering-wheel test](docs/wheel-input.md), an ESP32 drove the steering-wheel input of one physical MS43 at **0 RPM**. The DME confirmed **1 → 2 → 3 → 1** and **1 → 3 → 2 → 1**. Cam recognition, pedal switching and switching with RPM have only been verified in the emulator.
 
 > [!WARNING]
 > Use only a standalone, fused bench ECU. Disconnect all engine loads, including coils, injectors, pump, throttle, idle valve and VANOS. The ECU can drive its outputs as soon as it sees RPM. Never use this circuit in a vehicle. Never connect an ESP32 GPIO directly to the MS43.
@@ -12,8 +12,8 @@ A USB-powered ESP32 generates a 60−2 crankshaft signal for an unloaded Siemens
 | Feature | Evidence so far | Still to verify |
 |---|---|---|
 | Crank only, classic ESP32 | **Physical MS43** at 850 and 1,000 RPM, sync state 2, manual stop and return to zero | Scope the collector waveform and check any different board or DME |
-| Intake and exhaust cams | **ESP32 pins** captured in 22 runs. Cam recognition tested in software only | Electrical levels, edge polarity and phase at both DME inputs, then cam recognition on hardware |
-| HRT Live steering-wheel controls | **ESP32 pin** captured 574 frames in each direction. Slot changes tested in software only | Wheel interface voltage and bias, button recognition and slot changes on the DME |
+| Intake and exhaust cams | **ESP32 pins** captured in 22 runs. Both [unloaded DME inputs](docs/verification.md#cam-input-measurements) measured 4.93 V | Check driver levels, edge polarity and phase, then verify cam recognition on the DME |
+| HRT Live steering-wheel controls | **Physical MS43** on FW04 H4SW D2EAD922 at 0 RPM. All six changes and previews verified | Scope the collector and check other builds, boards and combined operation |
 | HRT Pedal accelerator and brake | **ESP32 pins** checked for command timing. Divider voltages, brake logic and slot changes tested in software only | Build the drivers, measure both pedal tracks under load and verify both brake contacts and input levels |
 | Wheel with crank and cams | **ESP32 commands** timed for `NEXT850` and `PREV1000`. Separate traces combined in software | Simultaneous scope capture, real DME synchronization and slot selection |
 | Optional SPI pedal sweeps | **Software only**, using a simulated digital pot and ideal buffers | Real SPI readback, both analog outputs, shutdown and fault behavior |
@@ -23,19 +23,20 @@ A USB-powered ESP32 generates a 60−2 crankshaft signal for an unloaded Siemens
 
 ## Experimental cam and HRT controls
 
-[**Printable two-page pin guide**](docs/switch-bench.pdf) · [Assembly and commands](docs/switch-bench.md) · [Compile the switch profile](docs/switch-bench.md#build-the-switch-profile)
+[**Printable bench guide**](docs/switch-bench.pdf) · [Assembly and commands](docs/switch-bench.md) · [Compile the switch profile](docs/switch-bench.md#build-the-switch-profile)
 
 Use a classic ESP32 with the switch profile for the commands below. The sketch sends a sequence without reading the ECU. A `Stopped` message confirms that the generator finished. Check the selected slot separately.
 
 | Goal | Send at 115200 baud with newline | Output |
 |---|---|---|
 | Check the installed profile | `HELP` | Available commands and extra GPIOs |
+| Start HRT Live wheel communication before key-on | `WHEEL` | Neutral frames for 9.37 s. Repeat immediately after `Stopped` to maintain the signal |
 | Request a slot change with HRT Live | `NEXT` or `PREV` | GPIO27 wheel signal, no RPM |
 | Request a slot change with HRT Pedal | `STEP` | GPIO21 brake and GPIO22 gas driver signals, no RPM |
 | Generate crank and both fixed cams | `CAM850` or `CAM1000` | GPIO25 crank, GPIO26 intake, GPIO23 exhaust |
 | Stop the current test | `STOP` | Outputs return low |
 
-**GPIO27 is the wheel output. The intended MS43 input is X60004 pin 27.** The interface between them is unverified. Leave it disconnected until its electrical requirements are established. X60003 pin 27 is oil temperature and stays unused. [MS43 pin table](https://www.ms4x.net/wiki/Siemens_MS43_Pinout)
+**GPIO27 drives an interface to X60004 pin 27.** See the [5 kΩ wheel pull-up and neutral startup procedure](docs/wheel-input.md). A learned wheel can time out if the signal starts late or goes silent. X60003 pin 27 is oil temperature and stays unused. [MS43 pin table](https://www.ms4x.net/wiki/Siemens_MS43_Pinout)
 
 ## Crank-only hardware
 

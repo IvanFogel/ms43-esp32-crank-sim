@@ -2,12 +2,12 @@
 
 [Printable diagrams](switch-bench.pdf) · [Test results](verification.md) · [Sketch](../Crank60_2/Crank60_2.ino) · [Project](../README.md)
 
-**Experimental.** The ESP32 pin timing was captured on an unwired board. All cam recognition, brake interpretation and slot changes in these tests occurred in the software emulator. The diagrams show proposed circuits. [Open hardware checks](verification.md#what-remains-unverified)
+**Experimental.** The ESP32 pin timing was captured on an unwired board. A [separate physical wheel test](wheel-input.md) confirmed six slot changes on one FW04 bench DME at 0 RPM. Cam recognition, pedal switching and brake interpretation remain simulator results. [Open hardware checks](verification.md#what-remains-unverified)
 
 For **HRT Live**, start with the wheel output. **HRT Pedal** uses a brake switch and two linked accelerator contacts. Both sequences worked at zero RPM in the emulator. Crank and cams are separate options for running-state tests.
 
 > [!WARNING]
-> Use only an isolated bench DME with all engine loads, actuators, sensors and the vehicle harness disconnected. Use fused, current-limited power. Switch off and unplug USB before changing wiring. No GPIO may connect directly to an MS43 pin. **Leave the new DME leads disconnected until the input levels and polarity are confirmed.** The previous crank connection is the only one tested on a physical DME.
+> Use only an isolated bench DME with all engine loads, actuators, sensors and the vehicle harness disconnected. Use fused, current-limited power. Switch off and unplug USB before changing wiring. No GPIO may connect directly to an MS43 pin. **Leave the new DME leads disconnected until the input levels and polarity are confirmed.**
 
 ## Pin guide
 
@@ -15,7 +15,7 @@ Pin numbers are molded into the connectors. ECU and harness views mirror one ano
 
 | Classic ESP32 | Function | Interface | MS43 reference |
 |---|---|---|---|
-| GPIO27 | MFL wheel buttons | One inverting NPN stage | **X60004 / 27**, 40-pin vehicle connector |
+| GPIO27 | MFL wheel buttons | [NPN and 5 kΩ pull-up on the tested bench](wheel-input.md) | **X60004 / 27**, 40-pin vehicle connector |
 | GPIO25 | Crank | One inverting NPN stage | X60003 / 8, return 21 |
 | GPIO26 | Intake cam | One inverting NPN stage | X60003 / 5, return 18 |
 | GPIO23 | Exhaust cam | One inverting NPN stage | X60003 / 2, return 15 |
@@ -64,16 +64,18 @@ The [HRT R1.2 instructions](https://github.com/HRT-Bin/MS43-Map-Switch-Patcher/t
 
 ## Wheel, crank and cam outputs
 
+See the [physical wheel connection and startup sequence](wheel-input.md), [two-channel cam assembly sheet](cam-inputs.svg) and [cam input measurements](verification.md#cam-input-measurements). The circuit below uses a temporary dummy load.
+
 ![Crank, cam and MFL pin guide with transistor and dummy load](wheel-cams.svg)
 
 For **each** signal use one BC337-25, **2 kΩ total** in series with the base and **10 kΩ** from base to emitter. Two 1 kΩ resistors in series work for the 2 kΩ. The base is the control terminal. Confirm collector, base and emitter from the actual part's [datasheet](https://www.onsemi.com/pdf/datasheet/bc337-fsc-d.pdf). Never infer pin order from a damaged package.
 
 1. With the DME disconnected, build one stage. Connect the emitter to the ESP ground and local test-supply return. Use a separate **10 kΩ** pull-up from collector to an isolated local **5 V** supply as the dummy load. Probe the collector relative to that return.
 2. With the ESP idle, the collector should be high. A high ESP output pulls it low. Check pulse polarity and timing with a scope. A multimeter can check DC levels but cannot verify the pulse train.
-3. Disconnect the dummy supply and its pull-up. Verify the actual unloaded input, bias, ground compatibility and waveform at the intended connector before designing the final interface. Only the [prior crank input](wiring.md) has measurements. Do not transfer that pull-up assumption to the cams or wheel. A weak, floating, inverted or differently biased line may need another input stage.
+3. Disconnect the dummy supply and its pull-up. Verify the actual unloaded input, bias, ground compatibility and waveform at the intended connector before designing the final interface. The [crank input](wiring.md) and [wheel input](wheel-input.md) have separate measurements and use different pull-ups. Measure each cam input separately before choosing its interface. A weak, floating, inverted or differently biased line may need another input stage.
 4. An NPN is a current sink. It cannot supply an unknown high level, and the emitter shares ground with the ESP. Never attach the local 5 V dummy supply to a DME sensor supply. Do not connect any simulated signal in parallel with a real sensor or steering-wheel module.
 
-With cruise off, the Live sequence sends neutral frames, holds `+` to open, releases, taps the direction, releases, holds `+` to confirm and returns to neutral. It never requests I/O or a long minus press. The [Live code](https://github.com/HRT-Bin/MS43-Map-Switch-Patcher/blob/R1.2/build_ms43x_live.py#L358-L465) can defer application until the accelerator is released. The generator is a finite test. A DME that has learned a wheel can log a missing-wheel fault after the stream ends, as described in the [emulator hardware notes](https://github.com/raph559/MS43_EMULATOR/blob/aa4736dbe86b5334662fe4f966905f082df6fb49/HARDWARE.md).
+With cruise off, the Live sequence sends neutral frames, holds `+` to open, releases, taps the direction, releases, holds `+` to confirm and returns to neutral. It never requests I/O or a long minus press. The [Live code](https://github.com/HRT-Bin/MS43-Map-Switch-Patcher/blob/R1.2/build_ms43x_live.py#L358-L465) can defer application until the accelerator is released. Each command finishes after one sequence. Keep neutral frames present across key-on and between requests as described in the [physical test procedure](wheel-input.md#startup-matters). A DME that has learned a wheel can log P1567 after the stream ends, as described in the [emulator hardware notes](https://github.com/raph559/MS43_EMULATOR/blob/aa4736dbe86b5334662fe4f966905f082df6fb49/HARDWARE.md).
 
 The wheel line is its own pulse train. It needs no CAN transceiver. Its timing uses the [published MFL scope traces](https://www.bmw-rudel.de/index.php/bmw-e31/projekte/mfl-einstieg/mfl-modul?catid=12%3Ae31&id=94%3Ae31-mfl-modul-tempomat&view=article) as a reference. The measured vehicle in that article does not establish a safe voltage for this particular MS43. The cam phases are fixed reference positions from [EngineShaft](https://github.com/raph559/MS43_EMULATOR/blob/aa4736dbe86b5334662fe4f966905f082df6fb49/src/Ms43Sim.Core/Engine/EngineShaft.cs). No VANOS motion is simulated.
 

@@ -1,0 +1,7 @@
+ESP command,Initial slot,Preview slot,Confirmed slot,RPM,RPM samples,Host seconds,Decoded buttons,Menu states
+NEXT,1,2,2,0,8,9.3769,7 2 4 7 2 7 2 4 7,0 1 2 0
+NEXT,2,3,3,0,8,9.3761,7 2 4 7 2 7 2 4 7,0 1 2 0
+NEXT,3,1,1,0,8,9.3765,7 2 4 7 2 7 2 4 7,0 1 2 0
+PREV,1,3,3,0,8,9.3754,7 2 4 7 3 7 2 4 7,0 1 2 0
+PREV,3,2,2,0,8,9.3767,7 2 4 7 3 7 2 4 7,0 1 2 0
+PREV,2,1,1,0,8,9.3764,7 2 4 7 3 7 2 4 7,0 1 2 0
